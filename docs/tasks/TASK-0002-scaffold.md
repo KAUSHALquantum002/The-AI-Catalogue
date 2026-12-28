@@ -27,4 +27,6 @@ Added a Django TemplateView at /, environment-based settings, three tests, a sha
 
 ## Handoff
 
-The source copy predates the first Git commit. Hosted CI and a clean checkout remain pending. Continue with the field dictionary and taxonomy for schema review. See [project status](../PROJECT_STATUS.md).
+Cloned 3ddae50 with git clone --local --no-hardlinks and repeated the README setup. All checks and three tests passed. GET / returned 200, git status showed a clean checkout and both services stopped. Git flagged existing Markdown hard breaks in the research report. The whitespace check passed for all other files.
+
+Hosted CI remains pending. Continue with the field dictionary and taxonomy for schema review. See [project status](../PROJECT_STATUS.md).

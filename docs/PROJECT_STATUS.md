@@ -21,7 +21,7 @@ The owner approved Django 5.2, Python 3.14 and PostgreSQL on 2026-12-28. Review 
 
 ## Phase 0 exit work
 
-The [local setup](../README.md) passed in a fresh source copy with Python 3.14.4, Django 5.2.20 and PostgreSQL 17.11. Git has no remote. Verify a clean Git checkout and run hosted CI once a host is selected. Review production secret handling before deployment.
+The [local setup](../README.md) passed in a clean checkout of 3ddae50 with Python 3.14.4, Django 5.2.20 and PostgreSQL 17.11. Git has no remote. Run hosted CI once a host is selected. Review production secret handling before deployment.
 
 Complete the schema review, validate tokens and wireframes, set performance budgets and record baselines. Document environment separation, backup, restore and rollback. Review every exit criterion before advancing.
 
