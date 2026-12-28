@@ -11,10 +11,11 @@ Updated 2026-12-28 · Phase 0 — Foundation and decisions · Local scaffold ver
 | TASK-0003 | proposed | Codex | Draft field dictionary and taxonomy for schema review |
 | [TASK-0004](tasks/TASK-0004-free-hosting.md) | done | Codex | Zero-spend hosting review complete. Provider choice pending. |
 | [TASK-0005](tasks/TASK-0005-open-source-plan.md) | done | Codex | Record the personal open-source direction |
+| [TASK-0006](tasks/TASK-0006-pages-preview.md) | in-review | Project owner | Review the Pages workflow and authorize the preview push |
 
 ## Project direction and decisions
 
-The owner approved a [personal open-source project](decisions/0007-open-source.md) with zero spend on 2026-12-28. Business and catalogue pricing discussions are deferred. The code license, repository visibility and publication plan await owner review.
+The owner approved a [personal open-source project](decisions/0007-open-source.md) with zero spend on 2026-12-28. Business and catalogue pricing discussions are deferred. GitHub confirms the repository is public. The project license remains open.
 
 The owner approved Django 5.2, Python 3.14 and PostgreSQL on 2026-12-28. Review the [MVP tasks](features/mvp.md) and remaining proposals.
 
@@ -24,7 +25,7 @@ The owner approved Django 5.2, Python 3.14 and PostgreSQL on 2026-12-28. Review 
 
 ## Phase 0 exit work
 
-The [local setup](../README.md) passed in a clean checkout of 3ddae50 with Python 3.14.4, Django 5.2.20 and PostgreSQL 17.11. Git now tracks GitHub origin/main. Hosted CI results remain unverified. Review production secret handling before deployment.
+The [local setup](../README.md) passed in a clean checkout of 3ddae50 with Python 3.14.4, Django 5.2.20 and PostgreSQL 17.11. GitHub Actions passed the application and documentation checks for 9078522. Check the latest commit before the phase review. Review production secret handling before deployment.
 
 Complete the schema review, validate tokens and wireframes, set performance budgets and record baselines. Document environment separation, backup, restore and rollback. Review every exit criterion before advancing.
 
