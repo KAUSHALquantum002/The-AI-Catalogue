@@ -1,0 +1,33 @@
+name: Application
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    env:
+      PGHOST: /tmp/catalogue-socket
+      PGDATABASE: catalogue
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.14'
+      - run: |
+          python -m pip install --only-binary=:all: -r requirements.lock
+      - name: Start isolated PostgreSQL
+        run: |
+          export PATH="$(pg_config --bindir):$PATH"
+          mkdir -m 700 "$PGHOST"
+          initdb -D "$RUNNER_TEMP/db" --auth-local=trust --auth-host=reject
+          pg_ctl -D "$RUNNER_TEMP/db" -l "$RUNNER_TEMP/pg.log" -o "-h '' -k $PGHOST" -w start
+          createdb catalogue
+      - name: Verify
+        run: |
+          export DJANGO_SECRET_KEY="$(python -c 'import secrets; print(secrets.token_urlsafe(48))')"
+          sh scripts/check.sh
+      - if: always()
+        run: |
+          if test -f "$RUNNER_TEMP/db/postmaster.pid"; then
+            "$(pg_config --bindir)/pg_ctl" -D "$RUNNER_TEMP/db" -m fast -w stop
+          fi
