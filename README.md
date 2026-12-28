@@ -1,5 +1,7 @@
 # The AI Catalogue
 
+The AI Catalogue is a personal project for comparing AI tools using source-backed facts about features, prices and limits. We plan to release the code as open source. The [project plan](docs/decisions/0007-open-source.md) records the non-commercial scope and pending license choice.
+
 Phase 0 provides a public Django page at `/` and a PostgreSQL integration test. See [project status](docs/PROJECT_STATUS.md) and the [development instructions](AGENTS.md).
 
 ## Local setup

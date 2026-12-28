@@ -1,11 +1,17 @@
 # ADR-0004 — Hosting and budget
 
-Proposed · 2026-12-28 · Project owner approval pending
+2026-12-28 · Project owner confirmed zero spend and free services only. Provider selection remains proposed.
 
-## Decision requested
+## Budget decision
 
-Start locally with zero authorized external spend. Evaluate one managed application service and managed PostgreSQL in the same region for staging and production. Keep environments and credentials separate. Self-hosting would shift patching, monitoring and recovery to the team.
+The current spending ceiling is zero across hosting, databases, storage, backups, bandwidth and CI. A future budget is undecided. Choose free plans with usage limits that prevent charges. Avoid trials that convert to paid plans and automatic upgrades. If a service reaches its limit, pause usage and review options with the owner.
 
-## Open inputs and validation
+## Proposed preview
 
-The owner needs to specify a monthly ceiling, currency and region constraints. Compare provider quotes for compute, database, backups, storage, traffic, logs and staging against that ceiling. Obtain approval before provisioning. Confirm retention, restore time and acceptable data loss with the owner. Test backup restoration and rollback to the previous build with compatible migrations in staging. Revisit if cost or recovery targets fail.
+Keep local development and tests on PostgreSQL. For a personal or non-commercial preview, evaluate Vercel Hobby with Neon Free in nearby regions. Confirm eligibility and quotas before provisioning. Reassess the host if the project becomes commercial. The [hosting review](../tasks/TASK-0004-free-hosting.md) covers alternatives and plan limits.
+
+## Validation and rollback
+
+Request owner approval for the provider pair and preview before creating resources. Confirm region constraints, usage caps, project visibility and credential access. Use isolated environments. Verify Python 3.14, Django rendering, encrypted PostgreSQL connectivity, connection pooling and idle wake-up times. Keep secrets in server-side environment settings.
+
+Before storing editorial data, agree on retention and recovery targets. Test encrypted exports to approved storage and restoration into a separate database. Verify rollback to a previous build with compatible migrations. Revisit hosting if the limits or recovery window prove insufficient. Production deployment requires separate approval.

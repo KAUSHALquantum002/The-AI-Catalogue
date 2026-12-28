@@ -17,6 +17,8 @@ A developer evaluating an integration, a small team choosing a plan and an edito
 
 ## Delivery boundary
 
+The [personal open-source plan](../decisions/0007-open-source.md) defers commercial features. Product pricing remains part of the comparison experience.
+
 [Phase 1](../DEVELOPMENT_PHASES.md) covers the catalogue, basic filters, detail pages and editorial workflow. Phase 2 adds comparison, explicit constraints, shareable URLs, corrections and release checks. Natural-language interpretation, personalized ranking, creator workflows and vendor automation belong to later phases. The MVP excludes user ratings and paid organic placement.
 
 ## Evaluation
