@@ -8,7 +8,7 @@ Updated 2026-12-28 · Phase 0 — Foundation and decisions · Local scaffold ver
 |---|---|---|---|
 | [TASK-0001](tasks/TASK-0001-phase-zero.md) | done | Codex | Foundation records and local checks complete |
 | [TASK-0002](tasks/TASK-0002-scaffold.md) | done | Codex | Follow the local setup in the [README](../README.md) |
-| [TASK-0003](tasks/TASK-0003-evidence-preview.md) | in-progress | Codex | Verify evidence examples and the Pages build |
+| [TASK-0003](tasks/TASK-0003-evidence-preview.md) | in-review | Project owner | Review the three source examples before pushing the Pages update |
 | [TASK-0004](tasks/TASK-0004-free-hosting.md) | done | Codex | Zero-spend hosting review complete. Provider choice pending. |
 | [TASK-0005](tasks/TASK-0005-open-source-plan.md) | done | Codex | Record the personal open-source direction |
 | [TASK-0006](tasks/TASK-0006-pages-preview.md) | done | Codex | [Static homepage](https://kaushalquantum002.github.io/The-AI-Catalogue/) verified on GitHub Pages |
@@ -27,7 +27,7 @@ The owner approved Django 5.2, Python 3.14 and PostgreSQL on 2026-12-28. Review 
 
 The [local setup](../README.md) passed in a clean checkout of 3ddae50 with Python 3.14.4, Django 5.2.20 and PostgreSQL 17.11. GitHub Actions passed the application, documentation and Pages workflows for 4b00996. Review production secret handling before deploying the live application.
 
-Complete the schema review, validate tokens and wireframes, set performance budgets and record baselines. Document environment separation, backup, restore and rollback. Review every exit criterion before advancing.
+Review the [preview fields](data/preview-fields.md) alongside the proposed catalogue contract. Complete the schema review, validate tokens and wireframes, set performance budgets and record baselines. Document environment separation, backup, restore and rollback. Review every exit criterion before advancing.
 
 ## Documentation index
 

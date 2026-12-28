@@ -37,6 +37,16 @@ python manage.py runserver 127.0.0.1:8137 --noreload
 
 Visit [the local page](http://127.0.0.1:8137/). Stop Django with Ctrl+C, then stop the database with `pg_ctl -D "$PGHOST/db" -m fast -w stop`. The temporary directory holds the cluster until the operating system clears it.
 
-The check script verifies Markdown links, package consistency, Ruff formatting and lint, strict mypy, Django configuration, three tests and Python bytecode compilation. Django creates and removes `test_catalogue` for the database test. Use the private cluster above for this workflow.
+The check script verifies Markdown links, package consistency, Ruff formatting and lint, strict mypy, Django configuration, five tests and Python bytecode compilation. Django creates and removes `test_catalogue` for the database test. Use the private cluster above for this workflow.
+
+## GitHub Pages preview
+
+With the virtual environment active, build the static homepage into a new directory. The preview uses [dated research examples](docs/data/preview.json) and needs no running database.
+
+```sh
+sh scripts/build-preview.sh preview-output
+```
+
+The output contains only `index.html`. Review the [evidence rules](docs/data/preview-fields.md) before editing the examples. A push to main that changes the preview data, template, renderer or workflow triggers the Pages deployment.
 
 Configuration comes from the shell. [.env.example](.env.example) lists supported variables. Keep secrets out of version control. The development server and socket configuration are for local use.
