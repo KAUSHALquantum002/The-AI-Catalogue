@@ -1,6 +1,6 @@
 # TASK-0006 — GitHub Pages preview
 
-Phase 0 · in-review · 2026-12-28 · Owner review pending
+Phase 0 · done · 2026-12-28 · Deployment verified
 
 ## Scope and inspection
 
@@ -12,8 +12,10 @@ GitHub's public repository API reported public visibility and Pages enabled. The
 
 The [workflow](../../.github/workflows/pages.yml) builds a single static file and deploys from main. Only the deployment job receives Pages and identity write permissions. The [build script](../../scripts/build-preview.sh) rejects Django template expressions to prevent publishing unrendered markup. It requires a new output directory and copies only the homepage. [GitHub workflow guidance](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
 
-The shell syntax check and local build passed. The output contained only index.html. A Django test client returned HTTP 200 and identical bytes for /. Ruby parsed the workflow and confirmed both jobs and deployment permissions. Documentation links and whitespace checks passed. Hosted deployment remains untested.
+The shell syntax check and local build passed. The output contained only index.html. A Django test client returned HTTP 200 and identical bytes for /. Ruby parsed the workflow and confirmed both jobs and deployment permissions. Documentation links and whitespace checks passed.
+
+After the push of 4b00996, the GitHub Actions API reported success for [Pages](https://github.com/KAUSHALquantum002/The-AI-Catalogue/actions/runs/52353849185), [application](https://github.com/KAUSHALquantum002/The-AI-Catalogue/actions/runs/52353849262) and [documentation](https://github.com/KAUSHALquantum002/The-AI-Catalogue/actions/runs/52353849334). A public curl GET returned HTTP 200 with the expected heading and text at the project URL. The local branch already tracked the deployed commit.
 
 ## Handoff
 
-After approval, push the workflow and script to main. Check the [Actions run](https://github.com/KAUSHALquantum002/The-AI-Catalogue/actions) and confirm the deployment URL serves the expected heading with HTTP 200. To roll back a later page change, revert the affected source commit and rerun the workflow. For the first deployment, unpublish the preview through Pages settings if necessary.
+For later page changes, check the [Actions run](https://github.com/KAUSHALquantum002/The-AI-Catalogue/actions) and verify the public URL. To roll back, revert the affected source commit and rerun the workflow. To remove the preview, unpublish it through Pages settings.

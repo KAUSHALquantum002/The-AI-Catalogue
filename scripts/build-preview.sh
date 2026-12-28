@@ -1,13 +1,21 @@
 #!/bin/sh
 set -eu
 output=${1:?Provide a new directory for the preview}
-template=templates/home.html
-
-# Only plain HTML can be published directly from the Django template.
-if grep -Eq '\{(\{|%|#)' "$template"; then
-  echo "Render the Django template before publishing it." >&2
-  exit 1
-fi
-grep -Fq '<title>The AI Catalogue</title>' "$template"
 mkdir "$output"
-cp "$template" "$output/index.html"
+export DJANGO_SECRET_KEY="$(python -c 'import secrets; print(secrets.token_urlsafe(48))')"
+export PGHOST="$output"
+export DJANGO_SETTINGS_MODULE=catalogue.settings
+python - "$output" <<'PY'
+import sys
+from pathlib import Path
+
+import django
+from django.template.loader import render_to_string
+
+from catalogue.preview import preview_context
+
+django.setup()
+html = render_to_string("home.html", preview_context())
+Path(sys.argv[1], "index.html").write_text(html, encoding="utf-8")
+PY
+grep -Fq '<title>The AI Catalogue</title>' "$output/index.html"

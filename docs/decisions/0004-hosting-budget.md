@@ -8,7 +8,7 @@ The current spending ceiling is zero across hosting, databases, storage, backups
 
 ## Static preview
 
-The owner enabled GitHub Pages with GitHub Actions for the personal project on 2026-12-28. The [preview workflow](../tasks/TASK-0006-pages-preview.md) packages the existing homepage. Deployment awaits review.
+The owner enabled GitHub Pages with GitHub Actions for the personal project on 2026-12-28. The [preview workflow](../tasks/TASK-0006-pages-preview.md) packages the existing homepage. The [published preview](https://kaushalquantum002.github.io/The-AI-Catalogue/) returned HTTP 200 after deployment of 4b00996.
 
 ## Proposed dynamic preview
 

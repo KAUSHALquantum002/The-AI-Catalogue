@@ -1,0 +1,37 @@
+[
+  {
+    "kind": "plan",
+    "name": "GitHub Copilot Business",
+    "checked": "2026-12-28",
+    "source": "https://docs.github.com/en/copilot/get-started/plans",
+    "price": {
+      "amount": "19",
+      "currency": "USD",
+      "unit": "granted seat per month"
+    },
+    "detail": "Each user adds 1,900 AI credits a month to the organization’s shared pool. Extra usage can incur charges.",
+    "detail_source": "https://docs.github.com/en/copilot/concepts/billing/usage-based-billing-for-organizations-and-enterprises"
+  },
+  {
+    "kind": "extension",
+    "name": "GitHub Copilot Chat",
+    "checked": "2026-12-28",
+    "source": "https://marketplace.visualstudio.com/items?itemName=GitHub.copilot-chat",
+    "price": null,
+    "detail": "The latest extension requires the latest VS Code release and an active Copilot subscription.",
+    "detail_source": "https://marketplace.visualstudio.com/items?itemName=GitHub.copilot-chat"
+  },
+  {
+    "kind": "model",
+    "name": "OpenAI GPT-Live-Transcribe",
+    "checked": "2026-12-28",
+    "source": "https://developers.openai.com/api/docs/models/gpt-live-transcribe",
+    "price": {
+      "amount": "0.017",
+      "currency": "USD",
+      "unit": "minute of live audio"
+    },
+    "detail": "The model streams text as audio arrives. Recorded files use a separate transcription workflow.",
+    "detail_source": "https://developers.openai.com/api/docs/guides/realtime-transcription"
+  }
+]
