@@ -11,7 +11,7 @@ function setupBrowse() {
   const cards = [...grid.children];
   const buttons = [...document.querySelectorAll('[data-type]')];
   for (const button of buttons) {
-    button.hidden = !!button.dataset.type && !cards.some(card => card.dataset.kind === button.dataset.type);
+    button.hidden = !!button.dataset.type && !cards.some(card => card.dataset.category === button.dataset.type);
   }
   const reset = document.querySelector('#reset');
   const count = document.querySelector('#count');
@@ -27,7 +27,7 @@ function setupBrowse() {
     const terms = query.value.trim().toLowerCase().split(/\s+/);
     const matches = cards.filter(card => {
       const text = card.dataset.search.toLowerCase();
-      card.hidden = (type && card.dataset.kind !== type) || !terms.every(term => text.includes(term));
+      card.hidden = (type && card.dataset.category !== type) || !terms.every(term => text.includes(term));
       return !card.hidden;
     });
     if (order.value === 'name') {

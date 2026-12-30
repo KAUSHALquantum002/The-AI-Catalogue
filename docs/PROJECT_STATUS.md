@@ -19,7 +19,8 @@ Updated 2026-12-30 · Phase 1 — Catalogue and editorial foundation · [Phase 0
 | [TASK-0011](tasks/TASK-0011-vercel-neon.md) | done | Codex | Verified the empty production catalogue, editor restriction and CI for f34ed3a. |
 | [TASK-0012](tasks/TASK-0012-first-prices.md) | done | Project owner | Both approved prices are live. Recheck the sources by 2027-01-29. |
 | [TASK-0013](tasks/TASK-0013-catalogue-ui.md) | done | Project owner | Approved the homepage prototype for production. |
-| [TASK-0014](tasks/TASK-0014-catalogue-rollout.md) | in-progress | Codex | Verify the public design and prepare the next research records. |
+| [TASK-0014](tasks/TASK-0014-catalogue-rollout.md) | done | Codex | Verified production on 4d1ab95. Review the 18 research candidates before publishing. |
+| [TASK-0015](tasks/TASK-0015-category-colors.md) | in-review | Project owner | Review the local category palette before deployment. |
 
 ## Project direction and decisions
 

@@ -21,7 +21,7 @@
         {% if examples %}
         <label class="search">
           <span class="glass" aria-hidden="true"></span>
-          <input type="search" id="query" placeholder="Search tools, tasks or providers" aria-label="Search tools, tasks or providers" maxlength="100" autocomplete="off">
+          <input type="search" id="query" placeholder="Search tools or tasks" aria-label="Search tools, tasks or providers" maxlength="100" autocomplete="off">
           <kbd aria-hidden="true">/</kbd>
         </label>
         {% endif %}
@@ -32,9 +32,11 @@
       <div class="wrap">
         {% if examples %}
         <div class="toolbar">
-          <div class="filters" role="group" aria-label="Product type">
+          <div class="filters" role="group" aria-label="Category">
             <button data-type="" aria-pressed="true">All</button>
             <button data-type="Tool" aria-pressed="false">Tools</button>
+            <button data-type="Chatbot" aria-pressed="false">Chatbots</button>
+            <button data-type="Creative" aria-pressed="false">Creative</button>
             <button data-type="Model" aria-pressed="false">Models</button>
             <button data-type="Plugin" aria-pressed="false">Plugins</button>
             <button data-type="API" aria-pressed="false">APIs</button>
@@ -55,10 +57,11 @@
         </div>
         <div id="results">
           {% for item in examples %}
-          <article data-kind="{{ item.type }}" data-name="{{ item.name }}" data-date="{{ item.observed|date:'Y-m-d' }}" data-search="{{ item.name }} {{ item.plan }} {{ item.provider }} {{ item.type }} {{ item.detail }} {{ item.capabilities|join:' ' }} {{ item.platforms|join:' ' }}">
+          {% with category=item.category|default:item.type %}
+          <article data-kind="{{ item.type }}" data-category="{{ category }}" data-name="{{ item.name }}" data-date="{{ item.observed|date:'Y-m-d' }}" data-search="{{ item.name }} {{ item.plan }} {{ item.provider }} {{ item.type }} {{ category }} {{ item.detail }} {{ item.capabilities|join:' ' }} {{ item.platforms|join:' ' }}">
             <div class="identity">
               {% if item.logo %}<img src="{{ item.logo }}" alt="" width="44" height="44">{% endif %}
-              <div><h2>{{ item.name }}</h2><span>{{ item.provider }}{% if item.type %} · {{ item.type }}{% endif %}</span></div>
+              <div><h2>{{ item.name }}</h2>{% include "preview-category.html" %}</div>
               <a class="external" href="{{ item.official }}" aria-label="Official site for {{ item.name }}" title="Official site">↗</a>
             </div>
             <p class="description">{% if item.detail %}{{ item.detail }}{% else %}Source checked {{ item.observed|date:"j M Y" }}{% endif %}</p>
@@ -74,7 +77,7 @@
               <button class="close" aria-label="Close details">×</button>
               <div class="identity">
                 {% if item.logo %}<img src="{{ item.logo }}" alt="" width="44" height="44">{% endif %}
-                <div><h2 id="name-{{ forloop.counter }}">{{ item.name }}</h2><span>{{ item.provider }}{% if item.type %} · {{ item.type }}{% endif %}</span></div>
+                <div><h2 id="name-{{ forloop.counter }}">{{ item.name }}</h2>{% include "preview-category.html" %}</div>
               </div>
               {% if item.detail %}<p>{{ item.detail }}</p>{% endif %}
               {% if item.capabilities %}<div class="tags">{% for capability in item.capabilities %}<span>{{ capability }}</span>{% endfor %}</div>{% endif %}
@@ -93,6 +96,7 @@
               </div>
             </dialog>
           </article>
+          {% endwith %}
           {% endfor %}
         </div>
         <div id="empty" hidden><h2>No matching entries</h2><p>Try a different search or clear the filters.</p></div>

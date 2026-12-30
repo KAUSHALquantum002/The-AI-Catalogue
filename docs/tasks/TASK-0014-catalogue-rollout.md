@@ -1,6 +1,6 @@
 # TASK-0014 — Catalogue homepage and research expansion
 
-Phase 1 · in-progress · Codex · 2026-12-30
+Phase 1 · done · Codex · 2026-12-30
 
 The owner requested the [design rollout](../decisions/0006-design.md) and more entries. The previous Vercel deployment b90dfb6 passed both workflows and served the original homepage. Promote the shared grid on / using only published revisions, preserve the plan URLs and keep /preview/ and /editor/ private. Extend the local evidence set from nine to twenty records, with no change to the production schema or data. Verify the packaged assets, responsive browse, filters, detail links, empty and failure states, local checks, CI and live HTTPS.
 
@@ -22,3 +22,7 @@ The initial database run was blocked by sandbox shared memory restrictions. The 
 Chrome checked both versions at 320, 390, 768, 1024 and 1440px and 200% CSS zoom. Search, filters, sorting, empty results, reset, Enter and Escape, focus return and image loading passed. [Desktop](../design/TASK-0014-home-1440.png) · [Mobile](../design/TASK-0014-home-390.png) · [Desktop details](../design/TASK-0014-detail-1440.png) · [Mobile details](../design/TASK-0014-detail-390.png)
 
 Verify production after the push. If the homepage fails, restore the previous compatible deployment b90dfb6 using the [runbook](../runbooks/vercel-neon.md). No database rollback is needed for the UI.
+
+## Production result
+
+Pushed 4d1ab95 to main. [Vercel](https://vercel.com/kaushalquantum002s-projects/ai_cat_neon/GcNZ1Gj3aBMJjTRC94y57rztjhri), [application CI](https://github.com/KAUSHALquantum002/The-AI-Catalogue/actions/runs/52776004250) and [documentation CI](https://github.com/KAUSHALquantum002/The-AI-Catalogue/actions/runs/52776004280) succeeded. The [homepage](https://aicatneon.vercel.app/) returned HTTP 200 with two cards, embedded artwork and logos. Both [plan pages](TASK-0012-first-prices.md) returned HTTP 200. Their amounts, billing units, source dates and official links matched the approved records. The production preview and editor login returned HTTP 404. Owner review of the research candidates and hosted recovery verification remain open.

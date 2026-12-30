@@ -5,7 +5,8 @@ The [example file](preview.json) supports the [Phase 1 design preview](../tasks/
 | Field | Meaning and validation |
 |---|---|
 | name, provider, official | Product name, provider and official HTTPS page or marketplace listing. |
-| kind | Application and plan appear under Tools. Extension appears under Plugins. Model, API and framework use their own filters. These are display labels. |
+| kind | Application and plan default to Tools. Extension appears under Plugins. Model, API and framework use their own filters. |
+| category | Optional display group for applications. Chatbot and Creative override the default Tools filter. Product type stays separate. A chat capability alone does not assign the Chatbot category. |
 | slug, plan | Product slug and exact plan name identify a matching published price locally. Extensions without a price have an empty plan. |
 | published_url | Optional verified public plan link for the offline snapshot. The connected preview uses the local plan ID instead. |
 | capabilities, platforms, terms | Short labels and billing notes for the research preview. These are provisional descriptions. |

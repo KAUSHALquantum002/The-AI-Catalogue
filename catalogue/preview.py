@@ -62,6 +62,11 @@ def validate_example(example: dict[str, Any]) -> None:
             raise ValueError(f"Missing {field}")
     if example["kind"] not in KINDS:
         raise ValueError("Unknown example type")
+    if "category" in example and (
+        example["kind"] != "application"
+        or example["category"] not in ("Chatbot", "Creative")
+    ):
+        raise ValueError("Invalid application category")
     if date.fromisoformat(example["checked"]) > date.today():
         raise ValueError("Future source check")
     for field in ("source", "detail_source", "official"):

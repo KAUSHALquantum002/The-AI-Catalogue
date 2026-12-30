@@ -30,6 +30,15 @@ class PreviewTests(SimpleTestCase):
             self.assertIn("USD 0.017 per minute of live audio", html)
             self.assertEqual(html.count("<article "), 20)
             self.assertEqual(html.count('data-kind="Plugin"'), 5)
+            self.assertEqual(
+                html.count('<article data-kind="Tool" data-category="Chatbot"'), 3
+            )
+            self.assertEqual(
+                html.count('<article data-kind="Tool" data-category="Creative"'), 3
+            )
+            self.assertEqual(
+                html.count('<article data-kind="Plugin" data-category="Plugin"'), 5
+            )
             self.assertIn("EUR 20 per month, billed annually", html)
             self.assertIn("Free tier", html)
             self.assertEqual(html.count("Published plan ↗"), 2)
@@ -50,6 +59,7 @@ class PreviewTests(SimpleTestCase):
             {"source": ""},
             {"detail_source": "javascript:alert(1)"},
             {"checked": "invalid"},
+            {"category": "Chatbot"},
             {"price": {"amount": "1", "currency": "USD"}},
             {"price": {"amount": "-1", "currency": "USD", "unit": "seat"}},
         ):

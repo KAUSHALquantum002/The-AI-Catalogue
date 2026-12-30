@@ -1,6 +1,7 @@
 [
   {
     "name": "ChatGPT",
+    "category": "Chatbot",
     "slug": "chatgpt",
     "provider": "OpenAI",
     "kind": "application",
@@ -29,6 +30,7 @@
   },
   {
     "name": "Claude",
+    "category": "Chatbot",
     "slug": "claude",
     "region": "United States",
     "provider": "Anthropic",
@@ -86,6 +88,7 @@
   },
   {
     "name": "Midjourney",
+    "category": "Creative",
     "slug": "midjourney",
     "provider": "Midjourney",
     "kind": "application",
@@ -231,6 +234,7 @@
   },
   {
     "name": "Jan",
+    "category": "Chatbot",
     "provider": "Jan",
     "kind": "application",
     "slug": "jan",
@@ -253,6 +257,7 @@
   },
   {
     "name": "Synthesia",
+    "category": "Creative",
     "provider": "Synthesia",
     "kind": "application",
     "slug": "synthesia",
@@ -275,6 +280,7 @@
   },
   {
     "name": "OpusClip",
+    "category": "Creative",
     "provider": "OpusClip",
     "kind": "application",
     "slug": "opusclip",
