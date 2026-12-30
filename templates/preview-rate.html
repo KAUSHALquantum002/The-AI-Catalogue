@@ -1,0 +1,6 @@
+{% if item.price %}
+<strong>{{ item.price.currency }} {{ item.price.amount }} per {{ item.price.unit }}</strong>
+<span>{{ item.plan }}</span>
+{% else %}
+<strong>Separate extension price not verified</strong>
+{% endif %}

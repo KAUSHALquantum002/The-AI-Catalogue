@@ -21,6 +21,20 @@ On macOS the bundled driver uses `/etc/ssl/cert.pem` explicitly. Linux checks th
 
 5. Deploy the reviewed commit and verify HTTPS at the actual deployment URL. Expect HTTP 200 and “No plans have been published yet.” This confirms the database query ran. A database error returns HTTP 503 with a retry link. Check that /editor/login/ returns 404. Confirm the target and review the deployment logs without exposing secrets.
 
+## First publication
+
+The [first publication](../tasks/TASK-0012-first-prices.md) completed on 30 Dec 2026. This procedure applies only to an empty catalogue. Use the project owner's local terminal with the [virtual environment](../../README.md) installed. Confirm access to AI-Cat and its production branch. Check the project's restore history before writing. Neon Free lists a six-hour history window with a 1 GB change limit. Check the actual project setting and note the time before publication. [Neon history window](https://neon.com/docs/postgres/backup-restore/history-window)
+
+From the repository root run this once.
+
+```sh
+.venv/bin/python -m scripts.publish_first_prices
+```
+
+1. Paste the current direct Neon URL at the hidden prompt with pooling off. Check the displayed host and database against the production branch. Type `AI-Cat` after confirming the target and recovery settings.
+2. For a new account, choose a unique catalogue password with at least 12 characters and enter it twice. The command explains any password rejection and prompts again. For an existing account, enter the owner password once. Review both amounts, units, source links and observation dates. Type `publish` to commit both prices. Any other response cancels the transaction.
+3. Check the [homepage](https://aicatneon.vercel.app/) and both plan links. Expect USD 19 per granted seat per month and USD 0.017 per minute of live audio. Verify the sources and the 404 response at /editor/login/. If the connection drops during commit, check the live records before retrying. The command stops on an existing catalogue.
+
 ## Recovery
 
 For HTTP 503, reload the [homepage](https://aicatneon.vercel.app/) and open the [project runtime logs](https://vercel.com/kaushalquantum002s-projects/ai_cat_neon/logs). Filter for the latest production request to / and search for `catalogue_read_failed`. The application records only a fixed reason label. [Runtime logs](https://vercel.com/docs/logs/runtime)

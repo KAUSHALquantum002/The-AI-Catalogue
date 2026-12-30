@@ -39,6 +39,7 @@ assert settings.SESSION_COOKIE_SECURE and settings.CSRF_COOKIE_SECURE
 client = Client(HTTP_HOST="test.vercel.app", HTTP_X_FORWARDED_PROTO="https")
 assert client.get("/editor/login/").status_code == 404
 assert client.get("/editor/").status_code == 404
+assert client.get("/preview/").status_code == 404
 assert client.get("/", HTTP_HOST="other.vercel.app").status_code == 400
 assert client.get("/", HTTP_X_FORWARDED_PROTO="http").status_code == 301
 """,

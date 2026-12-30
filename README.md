@@ -56,7 +56,15 @@ The temporary cluster is for testing. For persistent records, use a dedicated da
 
 The [Vercel and Neon runbook](docs/runbooks/vercel-neon.md) covers the read-only launch. The homepage reads published plans from PostgreSQL. The editor is available locally.
 
-## Local research preview
+## Catalogue design preview
+
+For a live review before committing, run this command from the project root after [local setup](#local-setup).
+
+```sh
+sh scripts/preview-local.sh
+```
+
+Open [the local preview](http://127.0.0.1:8137/preview/). Save changes to the templates, styles, scripts or research data and refresh the browser. Django reloads Python changes automatically. Keep the terminal open and press Ctrl+C to stop Django and the temporary PostgreSQL cluster. Each session starts with an empty local database, so the preview displays the research samples. The production connection is excluded.
 
 With the virtual environment active, build the static homepage into a new directory. The preview uses [dated research examples](docs/data/preview.json) and needs no running database.
 
@@ -64,6 +72,8 @@ With the virtual environment active, build the static homepage into a new direct
 sh scripts/build-preview.sh preview-output
 ```
 
-The output contains only `index.html`. Review the [evidence rules](docs/data/preview-fields.md) before editing the examples. The preview is separate from the database-backed homepage.
+Open the generated `index.html` in a browser. The single file includes the images, search, filters and details. It uses the two published price snapshots and seven research samples. Review the [evidence rules](docs/data/preview-fields.md) before editing the examples.
+
+With the local database and Django server running, visit [the connected preview](http://127.0.0.1:8137/preview/). It reads the same published revisions as the homepage and uses the current price for a matching product slug and plan. Unmatched research entries stay labeled as samples. See the [design review](docs/tasks/TASK-0013-catalogue-ui.md).
 
 Configuration comes from the shell. [.env.example](.env.example) lists supported variables. Keep secrets out of version control. The development server and socket configuration are for local use.

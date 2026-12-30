@@ -12,6 +12,14 @@ State = PriceRevision.State
 PRICE_REVIEW_WINDOW = timedelta(days=30)
 
 
+def published_prices() -> list[PriceRevision]:
+    return list(
+        PriceRevision.objects.filter(state=State.PUBLISHED)
+        .select_related("plan__product__provider", "source")
+        .order_by("plan__product__name", "plan__name", "id")[:30]
+    )
+
+
 def require_permission(owner: User, permission: str) -> None:
     if not owner.is_active or not owner.has_perm(f"catalogue.{permission}"):
         raise PermissionDenied

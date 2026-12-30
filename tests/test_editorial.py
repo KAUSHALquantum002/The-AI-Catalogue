@@ -120,6 +120,23 @@ class EditorialTests(TestCase):
         self.assertContains(self.client.get(self.public), "Needs re-verification")
         self.assertContains(self.client.get(self.public), "USD 0.017 per minute")
 
+    def test_design_preview_uses_only_published_revisions(self) -> None:
+        preview = reverse("design-preview")
+        self.plan.product.slug = "github-copilot"
+        self.plan.product.save()
+        self.plan.name = "Business"
+        self.plan.save()
+        original = self.draft(amount="8.123")
+        self.assertNotContains(self.client.get(preview), "8.123")
+        self.decide(original, "approve")
+        self.decide(original, "publish")
+        self.draft(amount="7.456")
+        response = self.client.get(preview)
+        self.assertContains(response, "USD 8.123 per minute")
+        self.assertContains(response, self.public)
+        self.assertNotContains(response, "7.456")
+        self.assertNotContains(response, "USD 19 per granted seat")
+
     def test_permissions_and_csrf(self) -> None:
         self.assertEqual(Client().get(self.edit).status_code, 403)
         self.assertEqual(Client().post(self.edit, self.data).status_code, 403)

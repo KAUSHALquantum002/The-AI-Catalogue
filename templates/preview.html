@@ -1,43 +1,105 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>The AI Catalogue</title>
-    <style>
-      main { max-width: 65ch; margin: auto; padding: 1rem; line-height: 1.5; }
-      article { margin-block: 2rem; }
-      h1, h2, h3 { line-height: 1.2; }
-      a { display: inline-block; padding-block: .625rem; }
-      a:focus-visible { outline: 2px solid; outline-offset: 2px; }
-    </style>
-  </head>
-  <body>
-    <main>
-      <h1>The AI Catalogue</h1>
-      <p>Compare AI tools by price and features.</p>
-      <section aria-labelledby="examples">
-        <h2 id="examples">What we check</h2>
-        <p>These research examples show how providers describe costs and requirements. Check the linked sources for current terms.</p>
-        {% for example in examples %}
-        <article>
-          <h3>{{ example.name }}</h3>
-          <p>{{ example.kind|capfirst }} · Source checked {{ example.checked }}</p>
-          <p>
-            {% if example.price %}
-            <strong>{{ example.price.currency }} {{ example.price.amount }} per {{ example.price.unit }}</strong>
-            {% else %}
-            <strong>Separate extension price not verified</strong>
-            {% endif %}
-          </p>
-          <p>{{ example.detail }}</p>
-          <a href="{{ example.source }}">{{ example.name }} {% if example.price %}pricing{% else %}listing{% endif %}</a>
-          {% if example.source != example.detail_source %}
-          <a href="{{ example.detail_source }}">{{ example.name }} documentation</a>
-          {% endif %}
-        </article>
-        {% endfor %}
-      </section>
-    </main>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The AI Catalogue</title>
+  <style>{% include "preview.css" %}</style>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="?"><span class="mark" aria-hidden="true"></span>The AI Catalogue</a>
+      <button class="guide" aria-haspopup="dialog" data-open="guide">How we verify</button>
+    </div>
+  </header>
+  <main>
+    <section class="hero wrap">
+      <div>
+        <h1>Find your next AI tool</h1>
+        <p>Explore tools, models and plugins. Check prices at the source.</p>
+        <label class="search">
+          <span class="glass" aria-hidden="true"></span>
+          <input type="search" id="query" placeholder="Search tools, tasks or providers" aria-label="Search tools, tasks or providers" maxlength="100" autocomplete="off">
+          <kbd aria-hidden="true">/</kbd>
+        </label>
+      </div>
+      <img class="art" alt="" src="{{ artwork }}">
+    </section>
+    <section class="browse" aria-label="Browse catalogue">
+      <div class="wrap">
+        <div class="toolbar">
+          <div class="filters" role="group" aria-label="Product type">
+            <button data-type="" aria-pressed="true">All</button>
+            <button data-type="Tool" aria-pressed="false">Tools</button>
+            <button data-type="Model" aria-pressed="false">Models</button>
+            <button data-type="Plugin" aria-pressed="false">Plugins</button>
+          </div>
+          <label class="sort">Sort by
+            <select id="order" aria-label="Sort by">
+              <option value="default">Catalogue order</option>
+              <option value="name">Name A–Z</option>
+              <option value="date">Last checked</option>
+            </select>
+          </label>
+        </div>
+        <div class="summary">
+          <strong id="count" role="status">{{ examples|length }} results</strong>
+          <button id="reset" hidden>Clear filters</button>
+          <span>{% if connected %}Local database + research samples{% else %}Design preview · 30 Dec 2026{% endif %}</span>
+        </div>
+        <div id="results">
+          {% for item in examples %}
+          <article data-kind="{{ item.type }}" data-name="{{ item.name }}" data-date="{{ item.observed|date:'Y-m-d' }}" data-search="{{ item.name }} {{ item.plan }} {{ item.provider }} {{ item.type }} {{ item.detail }} {{ item.capabilities|join:' ' }} {{ item.platforms|join:' ' }}">
+            <div class="identity">
+              {% if item.logo %}<img src="{{ item.logo }}" alt="" width="44" height="44">{% endif %}
+              <div><h2>{{ item.name }}</h2><span>{{ item.provider }} · {{ item.type }}</span></div>
+              <a class="external" href="{{ item.official }}" aria-label="Official site for {{ item.name }}" title="Official site">↗</a>
+            </div>
+            <p class="description">{{ item.detail|default:item.plan }}</p>
+            <div class="rate">{% include "preview-rate.html" %}</div>
+            <div class="card-foot">
+              {% if item.stale %}<span class="stale">{% if not item.published %}Research sample · {% endif %}Needs re-verification</span>
+              {% elif item.published %}<span class="published">Published</span>
+              {% else %}<span class="sample">Research sample</span>{% endif %}
+              <button class="details" aria-label="Details for {{ item.name }}" aria-haspopup="dialog" data-open="record-{{ forloop.counter }}">Details <span aria-hidden="true">→</span></button>
+            </div>
+            <dialog id="record-{{ forloop.counter }}" aria-labelledby="name-{{ forloop.counter }}">
+              <button class="close" aria-label="Close details">×</button>
+              <div class="identity">
+                {% if item.logo %}<img src="{{ item.logo }}" alt="" width="44" height="44">{% endif %}
+                <div><h2 id="name-{{ forloop.counter }}">{{ item.name }}</h2><span>{{ item.provider }} · {{ item.type }}</span></div>
+              </div>
+              <p>{{ item.detail }}</p>
+              {% if item.capabilities %}<div class="tags">{% for capability in item.capabilities %}<span>{{ capability }}</span>{% endfor %}</div>{% endif %}
+              <dl>
+                <dt>Price</dt><dd>{% include "preview-rate.html" %}</dd>
+                <dt>Platform</dt><dd>{{ item.platforms|join:", "|default:"Not verified" }}</dd>
+                <dt>Region</dt><dd>{{ item.region|default:"Not verified" }}</dd>
+                <dt>Source checked</dt><dd>{{ item.observed|date:"j M Y" }}</dd>
+                <dt>Status</dt><dd>{% if item.published %}Owner review · {{ item.reviewed|date:"j M Y"|default:"Not verified" }}{% else %}Research sample{% endif %}{% if item.stale %} · Needs re-verification{% endif %}</dd>
+              </dl>
+              {% if item.terms %}<p>{{ item.terms }}</p>{% endif %}
+              <div class="links">
+                <a href="{{ item.source }}">{% if item.price %}Price source{% else %}Plugin listing{% endif %} ↗</a>
+                {% if item.detail_source and item.detail_source != item.source %}<a href="{{ item.detail_source }}">Supporting source ↗</a>{% endif %}
+                {% if item.published_url %}<a href="{{ item.published_url }}">Published plan ↗</a>{% endif %}
+              </div>
+            </dialog>
+          </article>
+          {% endfor %}
+        </div>
+        <div id="empty" hidden><h2>No matching entries</h2><p>Try a different search or clear the filters.</p></div>
+      </div>
+    </section>
+  </main>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <button class="close" aria-label="Close guide">×</button>
+    <h2 id="guide-title">How we verify</h2>
+    <p>Each entry links to a provider page or marketplace listing. Open Details to see the source, the date we checked it and the billing unit.</p>
+    <p><strong>Published</strong> prices have an owner review. We recheck prices every 30 days. <strong>Research samples</strong> are examples awaiting review.</p>
+    <p>We leave unknown prices and regions unverified. A subscription fee can exclude taxes and extra usage.</p>
+  </dialog>
+  <script>{% include "preview.js" %}</script>
+</body>
 </html>

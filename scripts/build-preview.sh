@@ -12,9 +12,9 @@ from pathlib import Path
 import django
 from django.template.loader import render_to_string
 
+django.setup()
 from catalogue.preview import preview_context
 
-django.setup()
 html = render_to_string("preview.html", preview_context())
 Path(sys.argv[1], "index.html").write_text(html, encoding="utf-8")
 PY

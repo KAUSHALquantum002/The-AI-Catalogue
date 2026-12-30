@@ -7,6 +7,10 @@ from django.core.management.base import BaseCommand, CommandError, CommandParser
 from django.db import transaction
 
 
+class OwnerPasswordError(CommandError):
+    """A rejected password can be retried before any account is saved."""
+
+
 class Command(BaseCommand):
     help = "Create the sole catalogue editor in a new local database."
 
@@ -19,13 +23,18 @@ class Command(BaseCommand):
             raise CommandError("This database already has an account.")
         owner = User(username=options["username"])
         password = getpass("Owner password: ")
-        if not password or password != getpass("Confirm password: "):
-            raise CommandError("Provide matching passwords.")
+        if not password:
+            raise OwnerPasswordError("Enter a non-empty catalogue password.")
+        if password != getpass("Confirm password: "):
+            raise OwnerPasswordError("The two passwords did not match.")
         try:
             owner.full_clean(exclude=["password"])
-            validate_password(password, owner)
         except ValidationError as error:
             raise CommandError("; ".join(error.messages)) from error
+        try:
+            validate_password(password, owner)
+        except ValidationError as error:
+            raise OwnerPasswordError(" ".join(error.messages)) from error
         permissions = Permission.objects.filter(
             content_type__app_label="catalogue",
             codename__in=[
@@ -41,7 +50,7 @@ class Command(BaseCommand):
             ],
         )
         if permissions.count() != 9:
-            raise CommandError("Run migrations before provisioning the owner.")
+            raise CommandError("The database is missing catalogue permissions.")
         owner.set_password(password)
         owner.save()
         owner.user_permissions.set(permissions)

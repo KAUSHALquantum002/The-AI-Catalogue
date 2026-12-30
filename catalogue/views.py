@@ -88,11 +88,7 @@ class PlanForm(forms.Form):
 @require_GET
 def home(request: HttpRequest) -> HttpResponse:
     try:
-        prices = list(
-            PriceRevision.objects.filter(state=PriceRevision.State.PUBLISHED)
-            .select_related("plan__product")
-            .order_by("plan__product__name", "plan__name", "id")[:30]
-        )
+        prices = editorial.published_prices()
     except DatabaseError as error:
         log_catalogue_failure(error)
         return render(request, "home.html", {"unavailable": True}, status=503)

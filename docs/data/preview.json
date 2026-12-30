@@ -1,37 +1,232 @@
 [
   {
+    "name": "ChatGPT",
+    "slug": "chatgpt",
+    "provider": "OpenAI",
+    "kind": "application",
+    "icon": "chatgpt",
+    "plan": "Plus",
+    "official": "https://chatgpt.com/",
+    "source": "https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus",
+    "checked": "2026-12-30",
+    "price": {
+      "amount": "20",
+      "currency": "USD",
+      "unit": "month"
+    },
+    "detail": "Ask questions, analyse files and generate images in a single conversation.",
+    "capabilities": [
+      "Writing",
+      "File analysis",
+      "Image generation"
+    ],
+    "platforms": [
+      "Web",
+      "Supported apps"
+    ],
+    "terms": "Monthly subscription. API use is billed separately.",
+    "detail_source": "https://help.openai.com/en/articles/10421635-multicurrency-billing"
+  },
+  {
+    "name": "Claude",
+    "slug": "claude",
+    "region": "United States",
+    "provider": "Anthropic",
+    "kind": "application",
+    "icon": "claude",
+    "plan": "Pro",
+    "official": "https://claude.ai/",
+    "source": "https://support.claude.com/en/articles/8325606-what-is-the-pro-plan",
+    "checked": "2026-12-30",
+    "price": {
+      "amount": "20",
+      "currency": "USD",
+      "unit": "month"
+    },
+    "detail": "Write, research and work through complex documents with an AI assistant.",
+    "capabilities": [
+      "Writing",
+      "Research",
+      "Code assistance"
+    ],
+    "platforms": [
+      "Web",
+      "Desktop",
+      "Mobile"
+    ],
+    "terms": "US monthly rate. Regional pricing and taxes can vary.",
+    "detail_source": "https://claude.com/pricing"
+  },
+  {
+    "name": "GitHub Copilot",
+    "provider": "GitHub",
     "kind": "plan",
-    "name": "GitHub Copilot Business",
-    "checked": "2026-12-28",
+    "icon": "github",
+    "plan": "Business",
+    "official": "https://github.com/features/copilot",
     "source": "https://docs.github.com/en/copilot/get-started/plans",
+    "checked": "2026-12-30",
     "price": {
       "amount": "19",
       "currency": "USD",
       "unit": "granted seat per month"
     },
-    "detail": "Each user adds 1,900 AI credits a month to the organization’s shared pool. Extra usage can incur charges.",
-    "detail_source": "https://docs.github.com/en/copilot/concepts/billing/usage-based-billing-for-organizations-and-enterprises"
+    "detail": "Get coding suggestions and AI chat for your development team.",
+    "capabilities": [
+      "Code assistance",
+      "Chat"
+    ],
+    "platforms": [
+      "VS Code"
+    ],
+    "terms": "1,900 AI credits per user each month contribute to a shared pool. Extra usage can incur charges.",
+    "detail_source": "https://docs.github.com/en/copilot/concepts/billing-and-usage/organizations-and-enterprises/billing",
+    "slug": "github-copilot",
+    "published_url": "https://aicatneon.vercel.app/tools/plans/06aa94c9-71fc-4fcf-ba61-d73d6283ab06/"
   },
   {
-    "kind": "extension",
-    "name": "GitHub Copilot Chat",
-    "checked": "2026-12-28",
-    "source": "https://marketplace.visualstudio.com/items?itemName=GitHub.copilot-chat",
-    "price": null,
-    "detail": "The latest extension requires the latest VS Code release and an active Copilot subscription.",
-    "detail_source": "https://marketplace.visualstudio.com/items?itemName=GitHub.copilot-chat"
+    "name": "Midjourney",
+    "slug": "midjourney",
+    "provider": "Midjourney",
+    "kind": "application",
+    "icon": "midjourney",
+    "plan": "Basic",
+    "official": "https://www.midjourney.com/",
+    "source": "https://docs.midjourney.com/hc/en-us/articles/27870484040333-Comparing-Midjourney-Plans",
+    "checked": "2026-12-30",
+    "price": {
+      "amount": "10",
+      "currency": "USD",
+      "unit": "month"
+    },
+    "detail": "Create images from text prompts and generate short videos.",
+    "capabilities": [
+      "Image generation",
+      "Video generation"
+    ],
+    "platforms": [
+      "Web",
+      "Discord"
+    ],
+    "terms": "Monthly subscription includes 200 minutes of Fast GPU time. Additional time costs extra.",
+    "detail_source": "https://docs.midjourney.com/hc/en-us/articles/27868831424525-Payment-Currency"
   },
   {
+    "name": "GPT-Live-Transcribe",
+    "provider": "OpenAI",
     "kind": "model",
-    "name": "OpenAI GPT-Live-Transcribe",
-    "checked": "2026-12-28",
+    "icon": "openai",
+    "plan": "Realtime transcription",
+    "official": "https://developers.openai.com/api/docs/models/gpt-live-transcribe",
     "source": "https://developers.openai.com/api/docs/models/gpt-live-transcribe",
+    "checked": "2026-12-30",
     "price": {
       "amount": "0.017",
       "currency": "USD",
       "unit": "minute of live audio"
     },
-    "detail": "The model streams text as audio arrives. Recorded files use a separate transcription workflow.",
-    "detail_source": "https://developers.openai.com/api/docs/guides/realtime-transcription"
+    "detail": "Turn speech into text as audio arrives in a live session.",
+    "capabilities": [
+      "Transcription",
+      "Live captions"
+    ],
+    "platforms": [
+      "API"
+    ],
+    "terms": "Usage-based pricing for live audio. Recorded files use a separate workflow.",
+    "detail_source": "https://developers.openai.com/api/docs/guides/realtime-transcription",
+    "slug": "gpt-live-transcribe",
+    "published_url": "https://aicatneon.vercel.app/tools/plans/42371473-23b2-4ea5-8273-f1e10c47e01d/"
+  },
+  {
+    "name": "Notion",
+    "slug": "notion",
+    "provider": "Notion",
+    "kind": "application",
+    "icon": "notion",
+    "plan": "Business",
+    "official": "https://www.notion.com/",
+    "source": "https://www.notion.com/pricing",
+    "checked": "2026-12-30",
+    "price": {
+      "amount": "20",
+      "currency": "USD",
+      "unit": "seat per month"
+    },
+    "detail": "Capture meeting notes and search across connected work apps.",
+    "capabilities": [
+      "Meeting notes",
+      "Search",
+      "Agents"
+    ],
+    "platforms": [
+      "Notion workspace"
+    ],
+    "terms": "The Business plan includes Notion Agent and Notion Notetaker. AI credit limits apply.",
+    "detail_source": "https://www.notion.com/pricing"
+  },
+  {
+    "name": "GitHub Copilot Chat",
+    "provider": "GitHub",
+    "kind": "extension",
+    "icon": "github",
+    "plan": "",
+    "official": "https://marketplace.visualstudio.com/items?itemName=GitHub.copilot-chat",
+    "source": "https://marketplace.visualstudio.com/items?itemName=GitHub.copilot-chat",
+    "checked": "2026-12-30",
+    "price": null,
+    "detail": "Ask questions about code and get help inside Visual Studio Code.",
+    "capabilities": [
+      "Code assistance",
+      "Chat"
+    ],
+    "platforms": [
+      "VS Code"
+    ],
+    "terms": "Requires an active GitHub Copilot subscription. The extension listing gives no standalone rate.",
+    "detail_source": "https://marketplace.visualstudio.com/items?itemName=GitHub.copilot-chat"
+  },
+  {
+    "name": "Continue",
+    "provider": "Continue",
+    "kind": "extension",
+    "icon": "continue",
+    "plan": "",
+    "official": "https://marketplace.visualstudio.com/items?itemName=Continue.continue",
+    "source": "https://marketplace.visualstudio.com/items?itemName=Continue.continue",
+    "checked": "2026-12-30",
+    "price": null,
+    "detail": "Edit code, ask questions and autocomplete lines in your editor.",
+    "capabilities": [
+      "Code assistance",
+      "Autocomplete",
+      "Chat"
+    ],
+    "platforms": [
+      "VS Code"
+    ],
+    "terms": "The listing describes an open-source extension. Model usage costs depend on the selected provider.",
+    "detail_source": "https://marketplace.visualstudio.com/items?itemName=Continue.continue"
+  },
+  {
+    "name": "Cline",
+    "provider": "Cline",
+    "kind": "extension",
+    "icon": "cline",
+    "plan": "",
+    "official": "https://marketplace.visualstudio.com/items?itemName=saoudrizwan.claude-dev",
+    "source": "https://marketplace.visualstudio.com/items?itemName=saoudrizwan.claude-dev",
+    "checked": "2026-12-30",
+    "price": null,
+    "detail": "Use an AI coding agent to edit files and run terminal commands.",
+    "capabilities": [
+      "Code assistance",
+      "Agents"
+    ],
+    "platforms": [
+      "VS Code"
+    ],
+    "terms": "Supports multiple API providers and local models. Check the selected provider for usage costs.",
+    "detail_source": "https://marketplace.visualstudio.com/items?itemName=saoudrizwan.claude-dev"
   }
 ]

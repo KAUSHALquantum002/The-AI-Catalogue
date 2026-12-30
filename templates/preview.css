@@ -1,0 +1,113 @@
+:root {
+  --ink:#0f172a; --muted:#475569; --line:#cbd5e1;
+  --primary:#1d4ed8; --focus:#2563eb; --canvas:#f8fafc; --control:#8190a5;
+  --surface:#fff; --success:#166534; --warning:#92400e;
+  --soft:#eff6ff; --radius:12px;
+  font: 16px/1.5 system-ui, sans-serif;
+  color:var(--ink);
+}
+* {box-sizing:border-box}
+[hidden] {display:none !important}
+body, h1, h2, p {margin:0}
+body {overflow-wrap:anywhere; background:var(--surface)}
+button, input, select, a {font:inherit; color:inherit; min-height:44px}
+button, select {cursor:pointer}
+button, input {background:none; padding:0; border:none}
+button, a {display:inline-flex; gap:8px; align-items:center; text-decoration:none}
+a:hover, button:hover {color:var(--primary)}
+:focus-visible, .search:focus-within {outline:2px solid var(--focus); outline-offset:3px}
+.wrap {width:min(1160px, 100% - 64px); margin:auto}
+header {border-bottom:1px solid #e2e8f0}
+.bar, .toolbar, .summary, .card-foot, .identity, .search, .filters, .sort, .links, .tags {
+  display:flex; align-items:center; gap:12px;
+}
+.bar, .toolbar, .card-foot {justify-content:space-between}
+.bar {min-height:76px}
+.brand {font-size:21px; letter-spacing:-.04em; font-weight:750; gap:12px}
+.mark {position:relative; width:32px; height:32px; background:var(--primary); border-radius:9px; flex:none}
+.mark::after {content:""; position:absolute; inset:6px; background:white; clip-path:polygon(50% 0,64% 36%,100% 50%,64% 64%,50% 100%,36% 64%,0 50%,36% 36%)}
+.guide, .sort, .summary, .card-foot, .identity span, .rate span, .tags {font-size:14px}
+.guide {font-weight:600; color:var(--muted)}
+.hero {display:grid; grid-template-columns:58% 42%; align-items:center; min-height:310px; padding:32px 0}
+h1 {font-size:clamp(34px,4vw,52px); line-height:1.1; letter-spacing:-.055em; font-weight:750}
+.hero p {color:var(--muted); font-size:18px; margin-top:12px; max-width:600px}
+.art {width:100%; mix-blend-mode:multiply}
+.search {margin-top:28px; width:min(100%, 600px); border:1px solid var(--control); padding:4px 16px; border-radius:var(--radius); box-shadow:0 4px 16px #0f172a08}
+.search input {flex:1; min-width:0; outline:none}
+.search input::placeholder {color:#64748b}
+.glass {width:16px; height:16px; border:2px solid var(--muted); border-radius:100%; position:relative; margin-right:4px}
+.glass::after {content:""; position:absolute; background:var(--muted); height:2px; width:8px; transform:rotate(45deg); top:13px; left:10px}
+kbd {border:1px solid var(--line); border-radius:5px; padding:1px 7px; color:var(--muted); font-size:14px}
+.browse {background:var(--canvas); border-top:1px solid #e2e8f0; padding:28px 0 64px; min-height:55vh}
+.filters {gap:6px}
+.filters button {padding:0 20px; border:1px solid var(--control); border-radius:24px; background:white; font-weight:600; font-size:15px}
+.filters button[aria-pressed=true] {background:var(--primary); color:white; border-color:var(--primary)}
+.sort {color:var(--muted)}
+select {border:1px solid var(--control); border-radius:8px; padding:0 12px; background:white}
+.summary {margin:16px 0; min-height:44px; color:var(--muted); flex-wrap:wrap}
+.summary strong {color:var(--ink); font-weight:650; font-size:16px}
+.summary span {margin-left:auto}
+#reset, .details, .links a {color:var(--primary); font-weight:600}
+#results {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px}
+article {display:flex; flex-direction:column; padding:24px 24px 12px; background:white; border:1px solid #dbe3ed; border-radius:var(--radius); box-shadow:0 2px 4px #0f172a04}
+article:hover, article:focus-within {border-color:#94a3b8}
+.identity img {border-radius:10px; flex:none; object-fit:contain}
+.identity span, .rate span, .description, dialog p, dt, .sample {color:var(--muted)}
+h2 {font-size:20px; letter-spacing:-.035em; line-height:1.25; font-weight:700}
+.external {margin-left:auto; min-width:44px; justify-content:center; font-size:22px; color:var(--muted); margin-right:-12px; align-self:flex-start}
+.description {margin:18px 0; font-size:15px; line-height:1.55}
+.rate {margin-top:auto; display:grid; gap:2px; margin-bottom:16px}
+.rate strong {font-size:16px; letter-spacing:-.02em; font-weight:650}
+.card-foot {padding-top:8px; border-top:1px solid #e2e8f0}
+.published {color:var(--success)}
+.stale {color:var(--warning)}
+.details span {font-size:20px; font-weight:400}
+.details:hover, .links a:hover, #reset:hover {text-decoration:underline}
+#empty {text-align:center; padding:48px 0}
+#empty p, dialog p {margin-top:16px}
+dialog {border:none; border-radius:16px; color:var(--ink); padding:32px; width:min(540px, 94%); max-height:90dvh; box-shadow:0 16px 72px #0f172a24}
+dialog::backdrop {background:#0f172a66}
+dialog .identity, #guide-title {padding-right:40px}
+dialog h2 {font-size:24px}
+.close {position:absolute; right:12px; top:12px; width:44px; justify-content:center; font-size:26px}
+.tags, .links {flex-wrap:wrap; margin-top:16px}
+.tags {gap:6px}
+.tags span {background:var(--soft); color:var(--primary); padding:4px 10px; border-radius:16px}
+dl {display:grid; grid-template-columns:120px 1fr; gap:12px; font-size:15px; border-block:1px solid var(--line); padding:20px 0; margin:20px 0}
+dd {margin:0}
+dd span {display:block; color:var(--muted)}
+.links {gap:0 20px; font-size:14px}
+@media (max-width:1023px) {
+  .wrap {width:calc(100% - 48px)}
+  #results {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero {min-height:270px}
+  .hero p {font-size:16px}
+}
+@media (max-width:700px) {
+  .wrap {width:calc(100% - 32px)}
+  .bar {min-height:64px}
+  .brand {font-size:18px; gap:8px}
+  .mark {width:28px; height:28px}
+  .hero {display:block; min-height:0; padding:32px 0 24px}
+  .art, kbd {display:none}
+  .toolbar {flex-wrap:wrap}
+  .sort {font-size:13px}
+  .sort select {padding:0 6px}
+  .search {margin-top:20px}
+  .browse {padding-top:20px}
+  .filters {flex-wrap:wrap}
+  .filters button {padding:0 14px; font-size:14px}
+  .summary {gap:4px 12px; margin:16px 0}
+  .summary span {width:100%; margin:0}
+  #results {grid-template-columns:minmax(0,1fr); gap:14px}
+  article {padding:20px 20px 10px}
+  dialog {padding:24px 20px}
+  dl {grid-template-columns:1fr; gap:4px}
+  dd {margin-bottom:8px}
+  dialog h2 {font-size:20px}
+}
+@media (max-width:360px) {
+  .brand {font-size:16px}
+  .guide {font-size:13px}
+  .filters button {padding:0 10px}
+}

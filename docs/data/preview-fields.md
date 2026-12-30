@@ -1,11 +1,15 @@
 # Evidence examples for the static preview
 
-The [example file](preview.json) supports Phase 0 review. Each row describes one provider offer, extension or model at the time of a source check. The [catalogue contract](../decisions/0005-catalogue-contract.md) covers future editorial records and stable identifiers.
+The [example file](preview.json) supports the [Phase 1 design preview](../tasks/TASK-0013-catalogue-ui.md). Each row describes one provider offer, extension or model at the time of a source check. The [catalogue contract](../decisions/0005-catalogue-contract.md) covers editorial records and stable identifiers.
 
 | Field | Meaning and validation |
 |---|---|
-| name | Display name of the specific offer or artifact. |
-| kind | A plan is a subscription offer, an extension adds functionality to a host, and a model performs a task through a service. These labels are provisional. |
+| name, provider, official | Product name, provider and official HTTPS page or marketplace listing. |
+| kind | Application and plan appear under Tools. Extension appears under Plugins. Model appears under Models. These are preview labels. |
+| slug, plan | Product slug and exact plan name identify a matching published price locally. Extensions without a price have an empty plan. |
+| published_url | Optional verified public plan link for the offline snapshot. The connected preview uses the local plan ID instead. |
+| capabilities, platforms, terms | Short labels and billing notes for the research preview. These are provisional descriptions. |
+| icon, region | Local asset name and optional verified pricing region. Missing region displays as unverified. |
 | checked | ISO date the source was read. Update only after a fresh check. |
 | source | HTTPS link to the official pricing page or marketplace listing. |
 | price | Exact decimal string, three-letter currency and charge unit. Null means the separate price is unverified. |

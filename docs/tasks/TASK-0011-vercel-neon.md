@@ -1,6 +1,6 @@
 # TASK-0011 — Launch the empty catalogue
 
-Phase 1 · blocked · Project owner · 2026-12-30
+Phase 1 · done · Codex · 2026-12-30
 
 Implement [ADR-0008](../decisions/0008-vercel-neon.md). Check the current local branch, hosted credentials and deployment entry point. The existing Pages workflow publishes a static research preview. The local Django app has a price editor and PostgreSQL migrations. Preserve the existing staged and unstaged work.
 
@@ -89,3 +89,15 @@ Pushed 5cf2173. Both [application](https://github.com/KAUSHALquantum002/The-AI-C
 The owner supplied seven runtime entries with reason=tls. The bundled driver can use a different OpenSSL trust path from the operating system. Linux now selects a standard CA file explicitly when available and retains full hostname verification and required channel binding. The exact production trust path is unknown.
 
 An authorized password-free probe of the pooled Neon endpoint used the Linux selection logic on macOS. The driver verified TLS and reached the password request without authenticating or querying data. The authorized temporary PostgreSQL run passed all 19 tests, including Linux trust path selection, plus the configured checks and migration drift check. The local empty homepage returned HTTP 200. The production read remains to be verified.
+
+Pushed f34ed3a. The [Vercel deployment](https://vercel.com/kaushalquantum002s-projects/ai_cat_neon/FqvxF1Fj2WAwch8pGZDALZMdnkwy) was pending during the first check. The homepage returned HTTP 503 and editor login returned HTTP 404 during rollout. GitHub Actions had started. Permission for a second network check was declined. The final deployment, CI and live database read remain unverified.
+
+## Owner verification · 2026-12-30
+
+The owner reported “No plans have been published yet” on the [production homepage](https://aicatneon.vercel.app/). The [view](../../catalogue/views.py) evaluates the published price query before rendering the [template](../../templates/home.html). This message confirms a successful read with zero published results. Database failures use the separate HTTP 503 retry page.
+
+The owner supplied the page text. Final HTTP headers, deployed revision, CI results and the editor response after rollout remain unchecked. No further network checks ran. Before publishing records, confirm hosted recovery, retention and owner access under the [launch runbook](../runbooks/vercel-neon.md).
+
+## Launch verification · 2026-12-30
+
+The follow-up HTTPS check returned HTTP 200 and the empty message at /, and Django HTTP 404 at /editor/login/. GitHub reported the [Vercel deployment](https://vercel.com/kaushalquantum002s-projects/ai_cat_neon/FqvxF1Fj2WAwch8pGZDALZMdnkwy) successful for f34ed3a. Both [application](https://github.com/KAUSHALquantum002/The-AI-Catalogue/actions/runs/52712704376) and [documentation](https://github.com/KAUSHALquantum002/The-AI-Catalogue/actions/runs/52712704429) workflows passed. This closes the read-only launch. The [first price review](TASK-0012-first-prices.md) covers the next step.

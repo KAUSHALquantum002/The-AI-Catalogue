@@ -10,7 +10,10 @@ urlpatterns = [
 ]
 
 if not settings.HOSTED:
+    from .preview import design_preview
+
     urlpatterns += [
+        path("preview/", design_preview, name="design-preview"),
         path(
             "editor/login/",
             LoginView.as_view(template_name="login.html"),

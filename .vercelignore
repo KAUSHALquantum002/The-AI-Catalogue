@@ -4,6 +4,8 @@
 env.txt
 docs
 tests
+scripts/publish_first_prices.py
+scripts/preview-local.sh
 preview-output
 **/__pycache__
 .mypy_cache
