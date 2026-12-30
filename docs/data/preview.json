@@ -484,5 +484,229 @@
     ],
     "terms": "The listing describes a free MCP server and chatbot. Model provider charges require separate verification.",
     "detail_source": "https://wordpress.org/plugins/ai-engine/"
+  },
+  {
+    "name": "Meshy",
+    "provider": "Meshy",
+    "slug": "meshy",
+    "kind": "application",
+    "category": "Creative",
+    "plan": "Free",
+    "official": "https://www.meshy.ai/",
+    "source": "https://www.meshy.ai/pricing",
+    "checked": "2026-12-30",
+    "price": null,
+    "free_tier": true,
+    "detail": "Generate 3D assets from text or images and add surface textures.",
+    "capabilities": [
+      "3D modeling",
+      "Text to 3D",
+      "Image to 3D",
+      "Texturing"
+    ],
+    "platforms": [
+      "Web"
+    ],
+    "terms": "100 credits per month and one concurrent task. Free assets use CC BY 4.0. Meshy allows commercial use with attribution.",
+    "detail_source": "https://www.meshy.ai/pricing"
+  },
+  {
+    "name": "Tripo AI",
+    "provider": "Tripo",
+    "slug": "tripo-ai",
+    "kind": "application",
+    "category": "Creative",
+    "plan": "Free",
+    "official": "https://www.tripo3d.ai/",
+    "source": "https://www.tripo3d.ai/pricing",
+    "checked": "2026-12-30",
+    "price": null,
+    "free_tier": true,
+    "detail": "Create 3D models from images or text in Tripo Studio.",
+    "capabilities": [
+      "3D modeling",
+      "Image to 3D",
+      "Text to 3D"
+    ],
+    "platforms": [
+      "Web"
+    ],
+    "terms": "200 credits per month. Free outputs are public and restricted to non-commercial use.",
+    "detail_source": "https://www.tripo3d.ai/help/billing/free-plan-features-and-trial-information"
+  },
+  {
+    "name": "Sloyd",
+    "provider": "Sloyd",
+    "slug": "sloyd",
+    "kind": "application",
+    "category": "Creative",
+    "plan": "Guest",
+    "official": "https://www.sloyd.ai/",
+    "source": "https://www.sloyd.ai/pricing",
+    "checked": "2026-12-30",
+    "price": null,
+    "free_tier": true,
+    "detail": "Customize 3D templates in a browser and preview AI-generated assets.",
+    "capabilities": [
+      "3D modeling",
+      "Template editing",
+      "GLB",
+      "OBJ"
+    ],
+    "platforms": [
+      "Web"
+    ],
+    "terms": "The Guest tier allows personal use, limited AI generation and GLB or OBJ export.",
+    "detail_source": "https://www.sloyd.ai/pricing"
+  },
+  {
+    "name": "TRELLIS.2",
+    "provider": "Microsoft",
+    "slug": "trellis-2",
+    "kind": "model",
+    "plan": "",
+    "official": "https://github.com/microsoft/TRELLIS.2",
+    "source": "https://github.com/microsoft/TRELLIS.2",
+    "checked": "2026-12-30",
+    "price": null,
+    "detail": "Generate textured 3D objects from images with a locally run model.",
+    "capabilities": [
+      "3D modeling",
+      "Image to 3D",
+      "Texturing"
+    ],
+    "platforms": [
+      "Linux",
+      "Python"
+    ],
+    "terms": "The repository lists an MIT license. The documented setup requires an NVIDIA GPU with at least 24 GB of memory. Compute costs are separate.",
+    "detail_source": "https://github.com/microsoft/TRELLIS.2"
+  },
+  {
+    "name": "Suno",
+    "provider": "Suno",
+    "slug": "suno",
+    "kind": "application",
+    "category": "Creative",
+    "plan": "Free",
+    "official": "https://suno.com/",
+    "source": "https://suno.com/pricing",
+    "checked": "2026-12-30",
+    "price": null,
+    "free_tier": true,
+    "detail": "Generate songs from prompts and experiment with uploaded audio.",
+    "capabilities": [
+      "Music generation",
+      "Audio uploads"
+    ],
+    "platforms": [
+      "Web"
+    ],
+    "terms": "The free plan includes 50 song credits per day. It excludes commercial rights, song downloads and stem separation.",
+    "detail_source": "https://suno.com/pricing"
+  },
+  {
+    "name": "ElevenLabs",
+    "provider": "ElevenLabs",
+    "slug": "elevenlabs",
+    "kind": "application",
+    "category": "Creative",
+    "plan": "Free",
+    "official": "https://elevenlabs.io/",
+    "source": "https://elevenlabs.io/pricing",
+    "checked": "2026-12-30",
+    "price": null,
+    "free_tier": true,
+    "detail": "Generate spoken audio from text or transcribe speech.",
+    "capabilities": [
+      "Text to speech",
+      "Speech to text",
+      "Voice design"
+    ],
+    "platforms": [
+      "Web"
+    ],
+    "terms": "The free plan includes 10,000 credits per month. Check the selected feature’s credit cost before estimating usage.",
+    "detail_source": "https://elevenlabs.io/pricing"
+  },
+  {
+    "name": "Harvey",
+    "provider": "Harvey",
+    "slug": "harvey",
+    "kind": "application",
+    "plan": "",
+    "official": "https://www.harvey.ai/",
+    "source": "https://www.harvey.ai/",
+    "checked": "2026-12-30",
+    "price": null,
+    "detail": "Research legal questions and analyze documents in a shared workspace.",
+    "capabilities": [
+      "Legal research",
+      "Document analysis",
+      "Contract review"
+    ],
+    "platforms": [],
+    "terms": "Harvey describes Vault for document analysis and Knowledge for legal research. A base rate is unverified.",
+    "detail_source": "https://www.harvey.ai/"
+  },
+  {
+    "name": "Spellbook",
+    "provider": "Spellbook",
+    "slug": "spellbook",
+    "kind": "application",
+    "plan": "",
+    "official": "https://spellbook.com/",
+    "source": "https://spellbook.com/pricing",
+    "checked": "2026-12-30",
+    "price": null,
+    "detail": "Review contracts against a playbook and suggest changes in Word.",
+    "capabilities": [
+      "Contract review",
+      "Redlining"
+    ],
+    "platforms": [
+      "Microsoft Word"
+    ],
+    "terms": "The vendor provides a custom quote based on users and scope. Confirm which features are included.",
+    "detail_source": "https://spellbook.com/"
+  },
+  {
+    "name": "Abridge",
+    "provider": "Abridge",
+    "slug": "abridge",
+    "kind": "application",
+    "plan": "",
+    "official": "https://www.abridge.com/",
+    "source": "https://www.abridge.com/",
+    "checked": "2026-12-30",
+    "price": null,
+    "detail": "Turn clinical conversations into draft documentation for care teams.",
+    "capabilities": [
+      "Clinical documentation",
+      "Clinical notes"
+    ],
+    "platforms": [],
+    "terms": "The provider describes preparing notes with existing patient context and capturing conversations during visits.",
+    "detail_source": "https://www.abridge.com/"
+  },
+  {
+    "name": "Ambience Healthcare",
+    "provider": "Ambience Healthcare",
+    "slug": "ambience-healthcare",
+    "kind": "application",
+    "plan": "",
+    "official": "https://www.ambiencehealthcare.com/",
+    "source": "https://www.ambiencehealthcare.com/",
+    "checked": "2026-12-30",
+    "price": null,
+    "detail": "Prepare clinical notes and instructions during patient care.",
+    "capabilities": [
+      "Clinical documentation",
+      "Clinical notes",
+      "Coding support"
+    ],
+    "platforms": [],
+    "terms": "The provider describes documentation and coding support for outpatient, inpatient and emergency care.",
+    "detail_source": "https://www.ambiencehealthcare.com/"
   }
 ]

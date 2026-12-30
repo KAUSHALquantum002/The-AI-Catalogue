@@ -36,6 +36,15 @@ SOURCES = {
     "docs.langchain.com",
     "docs.crewai.com",
     "wordpress.org",
+    "www.meshy.ai",
+    "www.tripo3d.ai",
+    "www.sloyd.ai",
+    "suno.com",
+    "elevenlabs.io",
+    "www.harvey.ai",
+    "spellbook.com",
+    "www.abridge.com",
+    "www.ambiencehealthcare.com",
 }
 PRODUCT_SITES = SOURCES | {
     "chatgpt.com",
@@ -74,7 +83,12 @@ def validate_example(example: dict[str, Any]) -> None:
             continue
         url = urlsplit(example[field])
         allowed = PRODUCT_SITES if field == "official" else SOURCES
-        if url.scheme != "https" or url.netloc not in allowed or not url.path:
+        trusted_repo = url.netloc == "github.com" and url.path == "/microsoft/TRELLIS.2"
+        if (
+            url.scheme != "https"
+            or not url.path
+            or not (url.netloc in allowed or trusted_repo)
+        ):
             raise ValueError(f"Invalid {field}")
 
     price = example["price"]
