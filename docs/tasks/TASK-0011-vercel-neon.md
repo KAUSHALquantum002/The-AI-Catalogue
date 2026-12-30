@@ -81,3 +81,11 @@ The owner must configure the production secret and redeploy 03d3166 using the [r
 GitHub reported a [successful Vercel deployment](https://vercel.com/kaushalquantum002s-projects/ai_cat_neon/CkwQQjfoVXBnogVdsP17aUd4x2vQ) for 03d3166. Two public HTTPS requests returned the Django HTTP 503 retry page. The editor login returned Django HTTP 404. The homepage caught a database exception while loading published prices. The cause remains unknown.
 
 Added a fixed reason label to the server log for failed catalogue reads. No raw driver text appears in the response or diagnostic. With hosted settings, simulated schema, authentication, TLS and unknown failures emitted the expected labels and returned HTTP 503. The authorized PostgreSQL retry passed all 18 tests, including redaction, and the configured checks. No migration drift was detected. The empty homepage returned HTTP 200 locally. Production verification requires the [runtime log](../runbooks/vercel-neon.md).
+
+Pushed 5cf2173. Both [application](https://github.com/KAUSHALquantum002/The-AI-Catalogue/actions/runs/52712113321) and [documentation](https://github.com/KAUSHALquantum002/The-AI-Catalogue/actions/runs/52712113364) passed. Vercel [deployed successfully](https://vercel.com/kaushalquantum002s-projects/ai_cat_neon/9Y3fEXhyeX9AkeUK3pLF6vtwctnN). The homepage returned HTTP 503 again from sin1 and editor login returned HTTP 404. The events API requires authentication. The owner can share only the catalogue_read_failed reason from the runtime log for the new request.
+
+## Linux TLS verification · 2026-12-30
+
+The owner supplied seven runtime entries with reason=tls. The bundled driver can use a different OpenSSL trust path from the operating system. Linux now selects a standard CA file explicitly when available and retains full hostname verification and required channel binding. The exact production trust path is unknown.
+
+An authorized password-free probe of the pooled Neon endpoint used the Linux selection logic on macOS. The driver verified TLS and reached the password request without authenticating or querying data. The authorized temporary PostgreSQL run passed all 19 tests, including Linux trust path selection, plus the configured checks and migration drift check. The local empty homepage returned HTTP 200. The production read remains to be verified.

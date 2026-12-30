@@ -1,12 +1,14 @@
 import os
+import ssl
 import subprocess
 import sys
+from pathlib import Path
 from unittest.mock import patch
 
 from django.core.exceptions import ImproperlyConfigured
 from django.test import SimpleTestCase
 
-from catalogue.hosting import neon_database, vercel_hosts
+from catalogue.hosting import neon_database, trusted_roots, vercel_hosts
 
 
 class HostingTests(SimpleTestCase):
@@ -47,7 +49,10 @@ assert client.get("/", HTTP_X_FORWARDED_PROTO="http").status_code == 301
 
     def test_neon_settings(self) -> None:
         url = "postgresql://test:fake%40key@sample-pooler.neon.tech/db?sslmode=require"
-        with patch("catalogue.hosting.sys.platform", "linux"):
+        with (
+            patch("catalogue.hosting.sys.platform", "linux"),
+            patch.object(Path, "is_file", return_value=True),
+        ):
             config = neon_database(url)
         self.assertEqual(config["PASSWORD"], "fake@key")
         self.assertEqual(config["CONN_MAX_AGE"], 0)
@@ -55,12 +60,29 @@ assert client.get("/", HTTP_X_FORWARDED_PROTO="http").status_code == 301
             config["OPTIONS"],
             {
                 "sslmode": "verify-full",
-                "sslrootcert": "system",
+                "sslrootcert": "/etc/pki/tls/certs/ca-bundle.crt",
                 "channel_binding": "require",
                 "connect_timeout": 10,
                 "prepare_threshold": None,
             },
         )
+
+    def test_linux_alternate_trust_stores(self) -> None:
+        bundle = "/etc/ssl/certs/ca-certificates.crt"
+        with (
+            patch("catalogue.hosting.sys.platform", "linux"),
+            patch.object(Path, "is_file", side_effect=[False, True]),
+        ):
+            self.assertEqual(trusted_roots(), bundle)
+        with (
+            patch("catalogue.hosting.sys.platform", "linux"),
+            patch.object(Path, "is_file", return_value=False),
+            patch.object(ssl, "get_default_verify_paths") as defaults,
+        ):
+            defaults.return_value.cafile = "/runtime/ca.pem"
+            self.assertEqual(trusted_roots(), "/runtime/ca.pem")
+            defaults.return_value.cafile = None
+            self.assertEqual(trusted_roots(), "system")
 
     def test_macos_uses_trusted_bundle_and_verifies_hostname(self) -> None:
         with patch("catalogue.hosting.sys.platform", "darwin"):

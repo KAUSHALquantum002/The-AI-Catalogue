@@ -16,7 +16,7 @@ Updated 2026-12-30 · Phase 1 — Catalogue and editorial foundation · [Phase 0
 | [TASK-0008](tasks/TASK-0008-history-recovery.md) | done | Codex | [Local restore rehearsal](runbooks/history-recovery.md) passed with synthetic revisions |
 | [TASK-0009](tasks/TASK-0009-solo-review.md) | done | Project owner | Solo editor access approved |
 | [TASK-0010](tasks/TASK-0010-price-history.md) | done | Codex | Local plan editor and price correction verified |
-| [TASK-0011](tasks/TASK-0011-vercel-neon.md) | blocked | Project owner | Check the [runtime logs](runbooks/vercel-neon.md) for the failed production database read. |
+| [TASK-0011](tasks/TASK-0011-vercel-neon.md) | in progress | Codex | Verify the production Neon read after the [Linux CA bundle fix](runbooks/vercel-neon.md). |
 
 ## Project direction and decisions
 
@@ -32,7 +32,7 @@ The owner approved Django 5.2, Python 3.14 and PostgreSQL on 2026-12-28. Review 
 
 The [local setup](../README.md) passed in a clean checkout of 3ddae50 with Python 3.14.4, Django 5.2.20 and PostgreSQL 17.11. GitHub Actions passed the application, documentation and Pages workflows for 5758be2. Review production secret handling before deploying the live application.
 
-The [local editor](../README.md) supports one base price per plan. The [launch configuration](runbooks/vercel-neon.md) passed 18 local tests. Vercel deployed 03d3166 after the missing key was addressed. The public homepage returns HTTP 503 during the database read. The hosted editor login returns HTTP 404 as intended. Verify the empty database-backed homepage before collecting the first records.
+The [local editor](../README.md) supports one base price per plan. The [launch configuration](runbooks/vercel-neon.md) passed 19 local tests. Runtime logs identified a TLS failure during the public database read on 5cf2173. The hosted editor login returned HTTP 404 as intended. Verify the empty database-backed homepage before collecting the first records.
 
 Validate tokens and wireframes before adopting a shared design. Confirm environment separation and recovery targets before hosted use. Review search and vocabulary proposals before catalogue expansion.
 

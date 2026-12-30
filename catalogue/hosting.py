@@ -1,6 +1,8 @@
 import logging
+import ssl
 import sys
 from collections.abc import Mapping
+from pathlib import Path
 
 from django.core.exceptions import ImproperlyConfigured
 from django.db import DatabaseError
@@ -34,8 +36,19 @@ def log_catalogue_failure(error: DatabaseError) -> None:
 
 
 def trusted_roots() -> str:
-    # The bundled macOS OpenSSL points to a CA file absent on this platform.
-    return "/etc/ssl/cert.pem" if sys.platform == "darwin" else "system"
+    # psycopg-binary ships its own OpenSSL with different default CA paths.
+    if sys.platform == "darwin":
+        return "/etc/ssl/cert.pem"
+    if sys.platform == "linux":
+        for bundle in (
+            "/etc/pki/tls/certs/ca-bundle.crt",
+            "/etc/ssl/certs/ca-certificates.crt",
+            "/etc/ssl/cert.pem",
+        ):
+            if Path(bundle).is_file():
+                return bundle
+        return ssl.get_default_verify_paths().cafile or "system"
+    return "system"
 
 
 def neon_database(url: str) -> dict[str, object]:
