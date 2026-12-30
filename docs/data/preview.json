@@ -228,5 +228,255 @@
     ],
     "terms": "Supports multiple API providers and local models. Check the selected provider for usage costs.",
     "detail_source": "https://marketplace.visualstudio.com/items?itemName=saoudrizwan.claude-dev"
+  },
+  {
+    "name": "Jan",
+    "provider": "Jan",
+    "kind": "application",
+    "slug": "jan",
+    "plan": "Desktop",
+    "official": "https://www.jan.ai/",
+    "source": "https://www.jan.ai/",
+    "checked": "2026-12-30",
+    "price": null,
+    "free_tier": true,
+    "detail": "Use open models or connect to online models in a desktop assistant.",
+    "capabilities": [
+      "Chat",
+      "Model selection"
+    ],
+    "platforms": [
+      "Desktop"
+    ],
+    "terms": "Jan describes the desktop app as free and open source. Connected services may charge separately.",
+    "detail_source": "https://www.jan.ai/"
+  },
+  {
+    "name": "Synthesia",
+    "provider": "Synthesia",
+    "kind": "application",
+    "slug": "synthesia",
+    "plan": "Basic",
+    "official": "https://www.synthesia.io/",
+    "source": "https://www.synthesia.io/pricing",
+    "checked": "2026-12-30",
+    "price": null,
+    "free_tier": true,
+    "detail": "Create studio videos and dub existing footage.",
+    "capabilities": [
+      "Video generation",
+      "Dubbing"
+    ],
+    "platforms": [
+      "Web"
+    ],
+    "terms": "Basic includes 500 credits a month. The provider lists a 10-minute allowance for studio video or dubbing.",
+    "detail_source": "https://www.synthesia.io/pricing"
+  },
+  {
+    "name": "OpusClip",
+    "provider": "OpusClip",
+    "kind": "application",
+    "slug": "opusclip",
+    "plan": "Free",
+    "official": "https://www.opus.pro/",
+    "source": "https://www.opus.pro/pricing",
+    "checked": "2026-12-30",
+    "price": {
+      "amount": "0",
+      "currency": "USD",
+      "unit": "month"
+    },
+    "detail": "Turn longer videos into short clips with animated captions.",
+    "capabilities": [
+      "Video clipping",
+      "Captions"
+    ],
+    "platforms": [
+      "Web"
+    ],
+    "terms": "The free plan includes 60 credits per month and captions with keyword highlighting.",
+    "detail_source": "https://www.opus.pro/pricing"
+  },
+  {
+    "name": "Firecrawl",
+    "provider": "Firecrawl",
+    "kind": "api",
+    "slug": "firecrawl",
+    "plan": "Free",
+    "official": "https://www.firecrawl.dev/",
+    "source": "https://www.firecrawl.dev/pricing",
+    "checked": "2026-12-30",
+    "price": {
+      "amount": "0",
+      "currency": "USD",
+      "unit": "month"
+    },
+    "detail": "Search the web and extract content from pages for applications.",
+    "capabilities": [
+      "Search",
+      "Web scraping"
+    ],
+    "platforms": [
+      "API"
+    ],
+    "terms": "The free plan includes 1,000 monthly credits, equivalent to 500 searches or 1,000 scraped pages, with two concurrent requests.",
+    "detail_source": "https://www.firecrawl.dev/pricing"
+  },
+  {
+    "name": "Tavily",
+    "provider": "Tavily",
+    "kind": "api",
+    "slug": "tavily",
+    "plan": "Researcher",
+    "official": "https://www.tavily.com/",
+    "source": "https://www.tavily.com/pricing",
+    "checked": "2026-12-30",
+    "price": null,
+    "free_tier": true,
+    "detail": "Search and extract web content for AI agents.",
+    "capabilities": [
+      "Search",
+      "Extraction"
+    ],
+    "platforms": [
+      "API",
+      "Python",
+      "JavaScript"
+    ],
+    "terms": "The allowance of 1,000 API credits resets monthly. Requests stop when the allowance runs out unless the plan is upgraded.",
+    "detail_source": "https://www.tavily.com/pricing"
+  },
+  {
+    "name": "OpenRouter",
+    "provider": "OpenRouter",
+    "kind": "api",
+    "slug": "openrouter",
+    "plan": "Free",
+    "official": "https://openrouter.ai/",
+    "source": "https://openrouter.ai/pricing",
+    "checked": "2026-12-30",
+    "price": null,
+    "free_tier": true,
+    "detail": "Access a selection of language models through chat or an API.",
+    "capabilities": [
+      "Model access",
+      "Chat"
+    ],
+    "platforms": [
+      "Web",
+      "API"
+    ],
+    "terms": "Free models are limited to 20 requests per minute and 50 per day. Purchasing at least USD 10 in credits raises the daily limit to 1,000.",
+    "detail_source": "https://openrouter.ai/pricing"
+  },
+  {
+    "name": "n8n",
+    "provider": "n8n",
+    "kind": "application",
+    "slug": "n8n",
+    "plan": "Starter",
+    "official": "https://n8n.io/",
+    "source": "https://n8n.io/pricing/",
+    "checked": "2026-12-30",
+    "price": {
+      "amount": "20",
+      "currency": "EUR",
+      "unit": "month, billed annually"
+    },
+    "detail": "Automate workflows with agents and AI nodes.",
+    "capabilities": [
+      "Workflow automation",
+      "Agents"
+    ],
+    "platforms": [
+      "n8n Cloud"
+    ],
+    "terms": "The hosted Starter plan includes 2,500 workflow executions and 1,600 Assistant credits monthly. Annual billing applies.",
+    "detail_source": "https://n8n.io/pricing/"
+  },
+  {
+    "name": "LangGraph",
+    "provider": "LangChain",
+    "kind": "framework",
+    "slug": "langgraph",
+    "plan": "",
+    "official": "https://www.langchain.com/langgraph",
+    "source": "https://docs.langchain.com/oss/python/langgraph/overview",
+    "checked": "2026-12-30",
+    "price": null,
+    "detail": "Build stateful agents and control how tasks flow between steps.",
+    "capabilities": [
+      "Agent orchestration",
+      "Workflows"
+    ],
+    "platforms": [
+      "Python"
+    ],
+    "terms": "The framework documentation describes the Python runtime. Hosting and model charges depend on the deployment.",
+    "detail_source": "https://docs.langchain.com/oss/python/langgraph/overview"
+  },
+  {
+    "name": "CrewAI",
+    "provider": "CrewAI",
+    "kind": "framework",
+    "slug": "crewai",
+    "plan": "",
+    "official": "https://crewai.com/",
+    "source": "https://docs.crewai.com/en/introduction",
+    "checked": "2026-12-30",
+    "price": null,
+    "detail": "Coordinate teams of agents through event-driven workflows.",
+    "capabilities": [
+      "Agent orchestration",
+      "Task delegation"
+    ],
+    "platforms": [
+      "Python"
+    ],
+    "terms": "The framework is open source. Model and infrastructure charges are separate.",
+    "detail_source": "https://docs.crewai.com/en/installation"
+  },
+  {
+    "name": "Weglot",
+    "provider": "Weglot Team",
+    "kind": "extension",
+    "slug": "weglot",
+    "plan": "",
+    "official": "https://wordpress.org/plugins/weglot/",
+    "source": "https://wordpress.org/plugins/weglot/",
+    "checked": "2026-12-30",
+    "price": null,
+    "detail": "Translate WordPress pages and text embedded in images.",
+    "capabilities": [
+      "Translation",
+      "Image translation"
+    ],
+    "platforms": [
+      "WordPress"
+    ],
+    "terms": "The listing describes a visual editor and an MCP connection for updating translations.",
+    "detail_source": "https://wordpress.org/plugins/weglot/"
+  },
+  {
+    "name": "AI Engine",
+    "provider": "Jordy Meow",
+    "kind": "extension",
+    "slug": "ai-engine",
+    "plan": "",
+    "official": "https://wordpress.org/plugins/ai-engine/",
+    "source": "https://wordpress.org/plugins/ai-engine/",
+    "checked": "2026-12-30",
+    "price": null,
+    "detail": "Add a chatbot to WordPress and connect assistants to the site.",
+    "capabilities": [
+      "Chatbots",
+      "MCP"
+    ],
+    "platforms": [
+      "WordPress"
+    ],
+    "terms": "The listing describes a free MCP server and chatbot. Model provider charges require separate verification.",
+    "detail_source": "https://wordpress.org/plugins/ai-engine/"
   }
 ]

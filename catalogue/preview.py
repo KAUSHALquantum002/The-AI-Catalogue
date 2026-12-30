@@ -26,14 +26,33 @@ SOURCES = {
     "claude.com",
     "docs.midjourney.com",
     "www.notion.com",
+    "www.jan.ai",
+    "www.synthesia.io",
+    "www.opus.pro",
+    "www.firecrawl.dev",
+    "www.tavily.com",
+    "openrouter.ai",
+    "n8n.io",
+    "docs.langchain.com",
+    "docs.crewai.com",
+    "wordpress.org",
 }
 PRODUCT_SITES = SOURCES | {
     "chatgpt.com",
     "claude.ai",
     "github.com",
     "www.midjourney.com",
+    "www.langchain.com",
+    "crewai.com",
 }
-KINDS = {"application": "Tool", "plan": "Tool", "model": "Model", "extension": "Plugin"}
+KINDS = {
+    "application": "Tool",
+    "plan": "Tool",
+    "model": "Model",
+    "extension": "Plugin",
+    "api": "API",
+    "framework": "Framework",
+}
 
 
 def validate_example(example: dict[str, Any]) -> None:
@@ -54,6 +73,8 @@ def validate_example(example: dict[str, Any]) -> None:
             raise ValueError(f"Invalid {field}")
 
     price = example["price"]
+    if example.get("free_tier") and (price is not None or not example.get("plan")):
+        raise ValueError("A free tier requires a named plan and no numeric rate")
     if price is None:
         return
     if not isinstance(price, dict) or not all(
@@ -67,10 +88,11 @@ def validate_example(example: dict[str, Any]) -> None:
         raise ValueError("Expected a three-letter currency code")
 
 
-def asset(name: str) -> str:
+def asset(name: str, *, research: bool = False) -> str:
     if not re.fullmatch(r"[a-z]+\.(png|jpg)", name):
         raise ValueError("Invalid preview asset")
-    path = settings.BASE_DIR / "docs/design/assets" / name
+    folder = "docs/design/assets" if research else "templates/assets"
+    path = settings.BASE_DIR / folder / name
     mime = "image/png" if name.endswith(".png") else "image/jpeg"
     return f"data:{mime};base64,{b64encode(path.read_bytes()).decode('ascii')}"
 
@@ -101,6 +123,32 @@ def published_entry(price: PriceRevision) -> dict[str, Any]:
     }
 
 
+def public_context(prices: list[PriceRevision]) -> dict[str, Any]:
+    # Match both the slug and official URL before displaying a provider mark.
+    identities = {
+        ("github-copilot", "https://github.com/features/copilot"): (
+            "Tool",
+            "github.png",
+        ),
+        (
+            "gpt-live-transcribe",
+            "https://developers.openai.com/api/docs/models/gpt-live-transcribe",
+        ): ("Model", "openai.png"),
+    }
+    entries = []
+    for price in prices:
+        entry = published_entry(price)
+        product = price.plan.product
+        identity = identities.get((product.slug, product.official_url))
+        if identity:
+            entry["type"], icon = identity
+            entry["logo"] = asset(icon)
+        else:
+            entry["type"] = ""
+        entries.append(entry)
+    return {"examples": entries, "artwork": asset("stack.jpg"), "public": True}
+
+
 def preview_context(prices: list[PriceRevision] | None = None) -> dict[str, Any]:
     path = settings.BASE_DIR / "docs/data/preview.json"
     examples = json.loads(path.read_text(encoding="utf-8"))
@@ -113,7 +161,10 @@ def preview_context(prices: list[PriceRevision] | None = None) -> dict[str, Any]
         validate_example(example)
         example["observed"] = date.fromisoformat(example["checked"])
         example["type"] = KINDS[example["kind"]]
-        example["logo"] = asset(f"{example['icon']}.png")
+        if icon := example.get("icon"):
+            example["logo"] = asset(
+                f"{icon}.png", research=icon not in {"github", "openai"}
+            )
         if prices is not None:
             example.pop("published_url", None)
         elif "published_url" in example:
@@ -127,13 +178,13 @@ def preview_context(prices: list[PriceRevision] | None = None) -> dict[str, Any]
         price = published.pop((example.get("slug"), example["plan"]), None)
         if price:
             example.update(published_entry(price))
-        elif example.get("price"):
+        elif example.get("price") or example.get("free_tier"):
             example["stale"] = (
                 timezone.localdate() - example["observed"]
                 >= editorial.PRICE_REVIEW_WINDOW
             )
     for price in published.values():
-        examples.append({**published_entry(price), "type": "Tool"})
+        examples.append(published_entry(price))
     return {
         "examples": examples,
         "artwork": asset("stack.jpg"),

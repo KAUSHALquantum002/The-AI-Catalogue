@@ -39,7 +39,7 @@ h1 {font-size:clamp(34px,4vw,52px); line-height:1.1; letter-spacing:-.055em; fon
 .glass::after {content:""; position:absolute; background:var(--muted); height:2px; width:8px; transform:rotate(45deg); top:13px; left:10px}
 kbd {border:1px solid var(--line); border-radius:5px; padding:1px 7px; color:var(--muted); font-size:14px}
 .browse {background:var(--canvas); border-top:1px solid #e2e8f0; padding:28px 0 64px; min-height:55vh}
-.filters {gap:6px}
+.filters {gap:6px; flex-wrap:wrap}
 .filters button {padding:0 20px; border:1px solid var(--control); border-radius:24px; background:white; font-weight:600; font-size:15px}
 .filters button[aria-pressed=true] {background:var(--primary); color:white; border-color:var(--primary)}
 .sort {color:var(--muted)}
@@ -49,6 +49,9 @@ select {border:1px solid var(--control); border-radius:8px; padding:0 12px; back
 .summary span {margin-left:auto}
 #reset, .details, .links a {color:var(--primary); font-weight:600}
 #results {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px}
+@media (min-width:1024px) {
+  #results:has(article:nth-child(2):last-child) {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 article {display:flex; flex-direction:column; padding:24px 24px 12px; background:white; border:1px solid #dbe3ed; border-radius:var(--radius); box-shadow:0 2px 4px #0f172a04}
 article:hover, article:focus-within {border-color:#94a3b8}
 .identity img {border-radius:10px; flex:none; object-fit:contain}

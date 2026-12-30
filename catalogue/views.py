@@ -16,6 +16,7 @@ from django.views.decorators.http import require_GET, require_http_methods, requ
 from . import editorial
 from .hosting import log_catalogue_failure
 from .models import Organization, Plan, PriceRevision, Product
+from .preview import public_context
 
 if TYPE_CHECKING:
     PriceFormBase = forms.ModelForm[PriceRevision]
@@ -92,7 +93,7 @@ def home(request: HttpRequest) -> HttpResponse:
     except DatabaseError as error:
         log_catalogue_failure(error)
         return render(request, "home.html", {"unavailable": True}, status=503)
-    return render(request, "home.html", {"prices": prices})
+    return render(request, "preview.html", public_context(prices))
 
 
 @require_GET

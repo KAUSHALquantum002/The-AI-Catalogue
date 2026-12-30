@@ -18,7 +18,8 @@ Updated 2026-12-30 · Phase 1 — Catalogue and editorial foundation · [Phase 0
 | [TASK-0010](tasks/TASK-0010-price-history.md) | done | Codex | Local plan editor and price correction verified |
 | [TASK-0011](tasks/TASK-0011-vercel-neon.md) | done | Codex | Verified the empty production catalogue, editor restriction and CI for f34ed3a. |
 | [TASK-0012](tasks/TASK-0012-first-prices.md) | done | Project owner | Both approved prices are live. Recheck the sources by 2027-01-29. |
-| [TASK-0013](tasks/TASK-0013-catalogue-ui.md) | in-review | Project owner | Review the [local preview](http://127.0.0.1:8137/preview/) using the [launcher](../README.md#catalogue-design-preview) before production rollout. |
+| [TASK-0013](tasks/TASK-0013-catalogue-ui.md) | done | Project owner | Approved the homepage prototype for production. |
+| [TASK-0014](tasks/TASK-0014-catalogue-rollout.md) | in-progress | Codex | Verify the public design and prepare the next research records. |
 
 ## Project direction and decisions
 
@@ -28,7 +29,7 @@ The owner approved Django 5.2, Python 3.14 and PostgreSQL on 2026-12-28. Review 
 
 - [Approved application](decisions/0001-application.md) and [approved storage with proposed search](decisions/0002-storage-search.md)
 - [Approved solo editor access](decisions/0003-editor-access.md) uses one account and explicit owner review. [Vercel and Neon](decisions/0008-vercel-neon.md) are the selected hosts under the [zero-spend budget](decisions/0004-hosting-budget.md).
-- [Approved catalogue contract](decisions/0005-catalogue-contract.md) and [field dictionary](data/catalogue-dictionary.md). Review the proposed vocabulary and [design sketches](decisions/0006-design.md).
+- [Approved catalogue contract](decisions/0005-catalogue-contract.md) and [field dictionary](data/catalogue-dictionary.md). The [homepage design](decisions/0006-design.md) is approved. Review the proposed vocabulary.
 
 ## Phase 1 work
 
@@ -36,7 +37,7 @@ The [local setup](../README.md) passed in a clean checkout of 3ddae50 with Pytho
 
 The [local editor](../README.md) supports one base price per plan. The [launch configuration](runbooks/vercel-neon.md) passed 19 local tests. The [public homepage](https://aicatneon.vercel.app/) now lists GPT-Live-Transcribe and GitHub Copilot Business. Both prices and their source links were verified after publication. See the [changelog](../CHANGELOG.md).
 
-Validate tokens and wireframes before adopting a shared design. Confirm environment separation and recovery targets before hosted use. Review search and vocabulary proposals before catalogue expansion.
+The [research preview](data/preview.json) has 20 entries. The 18 candidates require owner review before publication. Confirm hosted recovery targets and review search and vocabulary proposals before further expansion.
 
 ## Documentation index
 

@@ -1,6 +1,12 @@
 {% if item.price %}
 <strong>{{ item.price.currency }} {{ item.price.amount }} per {{ item.price.unit }}</strong>
 <span>{{ item.plan }}</span>
-{% else %}
+{% elif item.free_tier %}
+<strong>Free tier</strong>
+<span>{{ item.plan }}</span>
+{% elif item.type == "Plugin" %}
 <strong>Separate extension price not verified</strong>
+{% else %}
+<strong>Price not verified</strong>
+{% if item.plan %}<span>{{ item.plan }}</span>{% endif %}
 {% endif %}

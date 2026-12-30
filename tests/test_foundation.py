@@ -9,7 +9,8 @@ from django.urls import reverse
 class HomeTests(TestCase):
     def test_public_home(self) -> None:
         response = self.client.get(reverse("home"))
-        self.assertContains(response, "<h1>The AI Catalogue</h1>", html=True)
+        self.assertContains(response, "<h1>Find your next AI tool</h1>", html=True)
+        self.assertNotContains(response, "Research sample")
         self.assertContains(response, "No plans have been published yet.")
         self.assertEqual(response.headers["X-Frame-Options"], "DENY")
 

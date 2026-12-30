@@ -1,6 +1,6 @@
 # ADR-0006 — Design direction
 
-Proposed · 2026-12-28 · Project owner approval pending
+Accepted for the catalogue homepage · 2026-12-30 · The owner approved deploying the reviewed preview to Vercel. The [rollout](../tasks/TASK-0014-catalogue-rollout.md) uses the preview's system font, light palette, larger heading, compact type filters and detail dialogs. Other page sketches remain proposals.
 
 Use the [light semantic tokens](../UI_UX_GUIDELINES.md) as the first prototype palette, with system sans, 16px body, 14px secondary text, 32px headings, 16–32px gutters and a 1440px maximum width. Use a shared token source and native controls. A custom font would require separate brand review and loading tests.
 

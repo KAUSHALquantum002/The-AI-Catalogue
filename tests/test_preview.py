@@ -28,8 +28,10 @@ class PreviewTests(SimpleTestCase):
             self.assertEqual(page.read_text(encoding="utf-8"), html)
             self.assertIn("Separate extension price not verified", html)
             self.assertIn("USD 0.017 per minute of live audio", html)
-            self.assertEqual(html.count("<article "), 9)
-            self.assertEqual(html.count('data-kind="Plugin"'), 3)
+            self.assertEqual(html.count("<article "), 20)
+            self.assertEqual(html.count('data-kind="Plugin"'), 5)
+            self.assertIn("EUR 20 per month, billed annually", html)
+            self.assertIn("Free tier", html)
             self.assertEqual(html.count("Published plan ↗"), 2)
 
     def test_incomplete_or_unsafe_evidence_is_rejected(self) -> None:

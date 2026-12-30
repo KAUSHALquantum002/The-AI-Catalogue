@@ -5,14 +5,5 @@
 <p>Explore AI tools and check their prices against the original sources.</p>
 {% if unavailable %}
   <p role="alert">The catalogue is temporarily unavailable. <a href="{% url 'home' %}">Try again</a></p>
-{% elif prices %}
-  <h2>Published plans</h2>
-  <ul>
-    {% for price in prices %}
-      <li><a href="{% url 'price' price.plan.id %}">{{ price.plan.product.name }} · {{ price.plan.name }}</a></li>
-    {% endfor %}
-  </ul>
-{% else %}
-  <p>No plans have been published yet.</p>
 {% endif %}
 {% endblock %}

@@ -5,14 +5,15 @@ The [example file](preview.json) supports the [Phase 1 design preview](../tasks/
 | Field | Meaning and validation |
 |---|---|
 | name, provider, official | Product name, provider and official HTTPS page or marketplace listing. |
-| kind | Application and plan appear under Tools. Extension appears under Plugins. Model appears under Models. These are preview labels. |
+| kind | Application and plan appear under Tools. Extension appears under Plugins. Model, API and framework use their own filters. These are display labels. |
 | slug, plan | Product slug and exact plan name identify a matching published price locally. Extensions without a price have an empty plan. |
 | published_url | Optional verified public plan link for the offline snapshot. The connected preview uses the local plan ID instead. |
 | capabilities, platforms, terms | Short labels and billing notes for the research preview. These are provisional descriptions. |
 | icon, region | Local asset name and optional verified pricing region. Missing region displays as unverified. |
 | checked | ISO date the source was read. Update only after a fresh check. |
 | source | HTTPS link to the official pricing page or marketplace listing. |
-| price | Exact decimal string, three-letter currency and charge unit. Null means the separate price is unverified. |
+| price | Exact decimal string, three-letter currency and charge unit. Null leaves the numeric amount unverified. |
+| free_tier | Set to true only for a named free offer documented by the provider. It can accompany a null price when there is no explicit currency and amount. |
 | detail | Short paraphrase of the relevant entitlement, compatibility requirement or capability. |
 | detail_source | Official HTTPS source for the detail. Use the listing URL again when it supports both fields. |
 

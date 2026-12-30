@@ -72,7 +72,7 @@ With the virtual environment active, build the static homepage into a new direct
 sh scripts/build-preview.sh preview-output
 ```
 
-Open the generated `index.html` in a browser. The single file includes the images, search, filters and details. It uses the two published price snapshots and seven research samples. Review the [evidence rules](docs/data/preview-fields.md) before editing the examples.
+Open the generated `index.html` in a browser. The single file includes the images, search, filters and details. It uses two published price snapshots and 18 research samples. Review the [evidence rules](docs/data/preview-fields.md) before editing the examples.
 
 With the local database and Django server running, visit [the connected preview](http://127.0.0.1:8137/preview/). It reads the same published revisions as the homepage and uses the current price for a matching product slug and plan. Unmatched research entries stay labeled as samples. See the [design review](docs/tasks/TASK-0013-catalogue-ui.md).
 

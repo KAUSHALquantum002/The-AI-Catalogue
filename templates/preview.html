@@ -18,22 +18,27 @@
       <div>
         <h1>Find your next AI tool</h1>
         <p>Explore tools, models and plugins. Check prices at the source.</p>
+        {% if examples %}
         <label class="search">
           <span class="glass" aria-hidden="true"></span>
           <input type="search" id="query" placeholder="Search tools, tasks or providers" aria-label="Search tools, tasks or providers" maxlength="100" autocomplete="off">
           <kbd aria-hidden="true">/</kbd>
         </label>
+        {% endif %}
       </div>
       <img class="art" alt="" src="{{ artwork }}">
     </section>
     <section class="browse" aria-label="Browse catalogue">
       <div class="wrap">
+        {% if examples %}
         <div class="toolbar">
           <div class="filters" role="group" aria-label="Product type">
             <button data-type="" aria-pressed="true">All</button>
             <button data-type="Tool" aria-pressed="false">Tools</button>
             <button data-type="Model" aria-pressed="false">Models</button>
             <button data-type="Plugin" aria-pressed="false">Plugins</button>
+            <button data-type="API" aria-pressed="false">APIs</button>
+            <button data-type="Framework" aria-pressed="false">Frameworks</button>
           </div>
           <label class="sort">Sort by
             <select id="order" aria-label="Sort by">
@@ -46,31 +51,32 @@
         <div class="summary">
           <strong id="count" role="status">{{ examples|length }} results</strong>
           <button id="reset" hidden>Clear filters</button>
-          <span>{% if connected %}Local database + research samples{% else %}Design preview · 30 Dec 2026{% endif %}</span>
+          <span>{% if public %}Published plans{% elif connected %}Local database + research samples{% else %}Design preview · 30 Dec 2026{% endif %}</span>
         </div>
         <div id="results">
           {% for item in examples %}
           <article data-kind="{{ item.type }}" data-name="{{ item.name }}" data-date="{{ item.observed|date:'Y-m-d' }}" data-search="{{ item.name }} {{ item.plan }} {{ item.provider }} {{ item.type }} {{ item.detail }} {{ item.capabilities|join:' ' }} {{ item.platforms|join:' ' }}">
             <div class="identity">
               {% if item.logo %}<img src="{{ item.logo }}" alt="" width="44" height="44">{% endif %}
-              <div><h2>{{ item.name }}</h2><span>{{ item.provider }} · {{ item.type }}</span></div>
+              <div><h2>{{ item.name }}</h2><span>{{ item.provider }}{% if item.type %} · {{ item.type }}{% endif %}</span></div>
               <a class="external" href="{{ item.official }}" aria-label="Official site for {{ item.name }}" title="Official site">↗</a>
             </div>
-            <p class="description">{{ item.detail|default:item.plan }}</p>
+            <p class="description">{% if item.detail %}{{ item.detail }}{% else %}Source checked {{ item.observed|date:"j M Y" }}{% endif %}</p>
             <div class="rate">{% include "preview-rate.html" %}</div>
             <div class="card-foot">
               {% if item.stale %}<span class="stale">{% if not item.published %}Research sample · {% endif %}Needs re-verification</span>
               {% elif item.published %}<span class="published">Published</span>
               {% else %}<span class="sample">Research sample</span>{% endif %}
-              <button class="details" aria-label="Details for {{ item.name }}" aria-haspopup="dialog" data-open="record-{{ forloop.counter }}">Details <span aria-hidden="true">→</span></button>
+              <button class="details" aria-label="Details for {{ item.name }} {{ item.plan }}" aria-haspopup="dialog" data-open="record-{{ forloop.counter }}">Details <span aria-hidden="true">→</span></button>
+              {% if item.published_url %}<noscript><a href="{{ item.published_url }}">View plan</a></noscript>{% endif %}
             </div>
             <dialog id="record-{{ forloop.counter }}" aria-labelledby="name-{{ forloop.counter }}">
               <button class="close" aria-label="Close details">×</button>
               <div class="identity">
                 {% if item.logo %}<img src="{{ item.logo }}" alt="" width="44" height="44">{% endif %}
-                <div><h2 id="name-{{ forloop.counter }}">{{ item.name }}</h2><span>{{ item.provider }} · {{ item.type }}</span></div>
+                <div><h2 id="name-{{ forloop.counter }}">{{ item.name }}</h2><span>{{ item.provider }}{% if item.type %} · {{ item.type }}{% endif %}</span></div>
               </div>
-              <p>{{ item.detail }}</p>
+              {% if item.detail %}<p>{{ item.detail }}</p>{% endif %}
               {% if item.capabilities %}<div class="tags">{% for capability in item.capabilities %}<span>{{ capability }}</span>{% endfor %}</div>{% endif %}
               <dl>
                 <dt>Price</dt><dd>{% include "preview-rate.html" %}</dd>
@@ -81,7 +87,7 @@
               </dl>
               {% if item.terms %}<p>{{ item.terms }}</p>{% endif %}
               <div class="links">
-                <a href="{{ item.source }}">{% if item.price %}Price source{% else %}Plugin listing{% endif %} ↗</a>
+                <a href="{{ item.source }}">{% if item.price or item.free_tier %}Price source{% elif item.type == "Plugin" %}Plugin listing{% else %}Source{% endif %} ↗</a>
                 {% if item.detail_source and item.detail_source != item.source %}<a href="{{ item.detail_source }}">Supporting source ↗</a>{% endif %}
                 {% if item.published_url %}<a href="{{ item.published_url }}">Published plan ↗</a>{% endif %}
               </div>
@@ -90,6 +96,9 @@
           {% endfor %}
         </div>
         <div id="empty" hidden><h2>No matching entries</h2><p>Try a different search or clear the filters.</p></div>
+        {% else %}
+        <p>No plans have been published yet.</p>
+        {% endif %}
       </div>
     </section>
   </main>
@@ -97,7 +106,7 @@
     <button class="close" aria-label="Close guide">×</button>
     <h2 id="guide-title">How we verify</h2>
     <p>Each entry links to a provider page or marketplace listing. Open Details to see the source, the date we checked it and the billing unit.</p>
-    <p><strong>Published</strong> prices have an owner review. We recheck prices every 30 days. <strong>Research samples</strong> are examples awaiting review.</p>
+    <p><strong>Published</strong> prices have an owner review. Prices are due for rechecking every 30 days.{% if not public %} <strong>Research samples</strong> are examples awaiting review.{% endif %}</p>
     <p>We leave unknown prices and regions unverified. A subscription fee can exclude taxes and extra usage.</p>
   </dialog>
   <script>{% include "preview.js" %}</script>
