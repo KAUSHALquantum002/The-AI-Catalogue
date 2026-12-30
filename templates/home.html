@@ -1,43 +1,18 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>The AI Catalogue</title>
-    <style>
-      main { max-width: 65ch; margin: auto; padding: 1rem; line-height: 1.5; }
-      article { margin-block: 2rem; }
-      h1, h2, h3 { line-height: 1.2; }
-      a { display: inline-block; padding-block: .625rem; }
-      a:focus-visible { outline: 2px solid; outline-offset: 2px; }
-    </style>
-  </head>
-  <body>
-    <main>
-      <h1>The AI Catalogue</h1>
-      <p>Compare AI tools by price and features.</p>
-      <section aria-labelledby="examples">
-        <h2 id="examples">What we check</h2>
-        <p>These research examples show how providers describe costs and requirements. Check the linked sources for current terms.</p>
-        {% for example in examples %}
-        <article>
-          <h3>{{ example.name }}</h3>
-          <p>{{ example.kind|capfirst }} · Source checked {{ example.checked }}</p>
-          <p>
-            {% if example.price %}
-            <strong>{{ example.price.currency }} {{ example.price.amount }} per {{ example.price.unit }}</strong>
-            {% else %}
-            <strong>Separate extension price not verified</strong>
-            {% endif %}
-          </p>
-          <p>{{ example.detail }}</p>
-          <a href="{{ example.source }}">{{ example.name }} {% if example.price %}pricing{% else %}listing{% endif %}</a>
-          {% if example.source != example.detail_source %}
-          <a href="{{ example.detail_source }}">{{ example.name }} documentation</a>
-          {% endif %}
-        </article>
-        {% endfor %}
-      </section>
-    </main>
-  </body>
-</html>
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<h1>The AI Catalogue</h1>
+<p>Explore AI tools and check their prices against the original sources.</p>
+{% if unavailable %}
+  <p role="alert">The catalogue is temporarily unavailable. <a href="{% url 'home' %}">Try again</a></p>
+{% elif prices %}
+  <h2>Published plans</h2>
+  <ul>
+    {% for price in prices %}
+      <li><a href="{% url 'price' price.plan.id %}">{{ price.plan.product.name }} · {{ price.plan.name }}</a></li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p>No plans have been published yet.</p>
+{% endif %}
+{% endblock %}

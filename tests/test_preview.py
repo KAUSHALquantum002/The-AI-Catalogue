@@ -1,24 +1,33 @@
+import os
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 from typing import Any
 
+from django.template.loader import render_to_string
 from django.test import SimpleTestCase
 
-from catalogue.preview import validate_example
+from catalogue.preview import preview_context, validate_example
 
 
 class PreviewTests(SimpleTestCase):
-    def test_static_build_matches_home(self) -> None:
+    def test_local_preview_matches_template(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             target = Path(directory) / "preview"
-            subprocess.run(["sh", "scripts/build-preview.sh", str(target)], check=True)
+            env = {
+                **os.environ,
+                "PATH": f"{Path(sys.executable).parent}:{os.environ['PATH']}",
+            }
+            subprocess.run(
+                ["sh", "scripts/build-preview.sh", str(target)], check=True, env=env
+            )
             page = target / "index.html"
             self.assertEqual(list(target.iterdir()), [page])
-            response = self.client.get("/")
-            self.assertEqual(page.read_bytes(), response.content)
-            self.assertContains(response, "Separate extension price not verified")
-            self.assertContains(response, "USD 0.017 per minute of live audio")
+            html = render_to_string("preview.html", preview_context())
+            self.assertEqual(page.read_text(encoding="utf-8"), html)
+            self.assertIn("Separate extension price not verified", html)
+            self.assertIn("USD 0.017 per minute of live audio", html)
 
     def test_incomplete_or_unsafe_evidence_is_rejected(self) -> None:
         # Synthetic validation input, never included in the public preview.

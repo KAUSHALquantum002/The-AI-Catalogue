@@ -1,0 +1,9 @@
+{
+  "framework": "django",
+  "regions": ["sin1"],
+  "functions": {
+    "catalogue/wsgi.py": {
+      "includeFiles": "templates/**"
+    }
+  }
+}

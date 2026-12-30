@@ -1,0 +1,3 @@
+<p><strong>{{ price.currency }} {{ price.display_amount }} per {{ price.unit }}{% if price.interval %} per {{ price.interval }}{% endif %}</strong></p>
+<p>Region · {{ price.region|default:"Not verified" }}</p>
+<p><a href="{{ price.source.url }}">Source · {{ price.source.url }}</a></p>

@@ -1,0 +1,24 @@
+# Vercel and Neon launch
+
+Phase 1 · [Hosting decision](../decisions/0008-vercel-neon.md) · 2026-12-30
+
+## First deployment
+
+1. Use a personal Vercel Hobby project and a new Neon Free database. Confirm the free tier in both dashboards. The app uses Singapore (`sin1`). Choose Singapore for Neon to keep database requests local to the function. [Vercel regions](https://vercel.com/docs/regions) · [Neon regions](https://neon.com/docs/introduction/regions)
+2. Import the reviewed GitHub branch through Vercel with the Django preset and repository root. Enable Vercel system variables. Set a unique random `DJANGO_SECRET_KEY` of at least 50 characters as a sensitive server-side variable. Use a separate value per environment. [Django](https://vercel.com/docs/frameworks/full-stack/django) · [System variables](https://vercel.com/docs/environment-variables/system-environment-variables)
+3. Connect Neon via the Vercel Marketplace using password credentials. Use the default variable names. The application expects a pooled `DATABASE_URL` and verifies the server certificate. Scope production credentials to production. Give previews a separate database branch or leave previews disabled. [Neon integration](https://neon.com/docs/guides/vercel-managed-integration)
+4. Apply the initial schema once from a trusted local terminal. Open Vercel Storage → AI-Cat → Open in Neon → Connect. Choose the production branch, turn off connection pooling, and copy the raw PostgreSQL URL. Run the helper from the project root with the [local virtual environment](../../README.md) installed. [Direct connections](https://neon.com/docs/connect/connect-from-any-app)
+
+```sh
+sh scripts/initialize-neon.sh
+```
+
+Paste the unpooled URL at the hidden prompt. Check the endpoint and database against Neon, then type `migrate` to apply the plan. The helper stops if it finds existing tables. It uses a temporary key for the management process. Keep the Vercel key stable. A deployment build never runs migrations.
+
+On macOS the bundled driver uses `/etc/ssl/cert.pem` explicitly. Linux uses system roots. Keep `verify-full` and channel binding enabled. A certificate failure during the table check occurs before migrations. [Neon TLS guidance](https://neon.com/docs/connect/connect-securely)
+
+5. Deploy the reviewed commit and verify HTTPS at the actual deployment URL. Expect HTTP 200 and “No plans have been published yet.” This confirms the database query ran. A database error returns HTTP 503 with a retry link. Check that /editor/login/ returns 404. Confirm the target and review the deployment logs without exposing secrets.
+
+## Recovery
+
+For a failed deployment, restore the previous compatible Vercel build or pause the first launch. Preserve the database. For recovery of editorial records follow the [recovery runbook](history-recovery.md). Before population, confirm retention, recovery and the owner access plan. Retire the old Pages site through GitHub settings after verifying the replacement.

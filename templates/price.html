@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ price.plan.product.name }} · {{ price.plan.name }}{% endblock %}
+{% block content %}
+<h1>{{ price.plan.product.name }}</h1>
+<p><a href="{{ price.plan.product.official_url }}">Official product site</a></p>
+<h2>{{ price.plan.name }}</h2>
+{% if stale %}<p>Needs re-verification</p>{% endif %}
+{% include "price-value.html" %}
+<p>Source observed {{ price.observed_on|date:"j M Y" }} · Owner review {{ price.reviewed_at|date:"j M Y" }}</p>
+{% endblock %}

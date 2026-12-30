@@ -1,6 +1,6 @@
 # Project status
 
-Updated 2026-12-28 · Phase 0 — Foundation and decisions · Local scaffold verified
+Updated 2026-12-30 · Phase 1 — Catalogue and editorial foundation · [Phase 0 exit review](releases/phase-0.md)
 
 ## Active work
 
@@ -8,10 +8,15 @@ Updated 2026-12-28 · Phase 0 — Foundation and decisions · Local scaffold ver
 |---|---|---|---|
 | [TASK-0001](tasks/TASK-0001-phase-zero.md) | done | Codex | Foundation records and local checks complete |
 | [TASK-0002](tasks/TASK-0002-scaffold.md) | done | Codex | Follow the local setup in the [README](../README.md) |
-| [TASK-0003](tasks/TASK-0003-evidence-preview.md) | in-review | Project owner | Review the three source examples before pushing the Pages update |
+| [TASK-0003](tasks/TASK-0003-evidence-preview.md) | done | Codex | Three evidence examples verified on GitHub Pages |
 | [TASK-0004](tasks/TASK-0004-free-hosting.md) | done | Codex | Zero-spend hosting review complete. Provider choice pending. |
 | [TASK-0005](tasks/TASK-0005-open-source-plan.md) | done | Codex | Record the personal open-source direction |
 | [TASK-0006](tasks/TASK-0006-pages-preview.md) | done | Codex | [Static homepage](https://kaushalquantum002.github.io/The-AI-Catalogue/) verified on GitHub Pages |
+| [TASK-0007](tasks/TASK-0007-schema-review.md) | done | Codex | Catalogue contract approved |
+| [TASK-0008](tasks/TASK-0008-history-recovery.md) | done | Codex | [Local restore rehearsal](runbooks/history-recovery.md) passed with synthetic revisions |
+| [TASK-0009](tasks/TASK-0009-solo-review.md) | done | Project owner | Solo editor access approved |
+| [TASK-0010](tasks/TASK-0010-price-history.md) | done | Codex | Local plan editor and price correction verified |
+| [TASK-0011](tasks/TASK-0011-vercel-neon.md) | in-progress | Codex | Deploy the reviewed commit and verify [Vercel](https://aicatneon.vercel.app/). |
 
 ## Project direction and decisions
 
@@ -20,14 +25,16 @@ The owner approved a [personal open-source project](decisions/0007-open-source.m
 The owner approved Django 5.2, Python 3.14 and PostgreSQL on 2026-12-28. Review the [MVP tasks](features/mvp.md) and remaining proposals.
 
 - [Approved application](decisions/0001-application.md) and [approved storage with proposed search](decisions/0002-storage-search.md)
-- [Editor access](decisions/0003-editor-access.md) needs staffing confirmation. [Hosting and budget](decisions/0004-hosting-budget.md) records the zero-spend decision and proposed preview.
-- [Catalogue contract](decisions/0005-catalogue-contract.md) and [design sketches](decisions/0006-design.md)
+- [Approved solo editor access](decisions/0003-editor-access.md) uses one account and explicit owner review. [Vercel and Neon](decisions/0008-vercel-neon.md) are the selected hosts under the [zero-spend budget](decisions/0004-hosting-budget.md).
+- [Approved catalogue contract](decisions/0005-catalogue-contract.md) and [field dictionary](data/catalogue-dictionary.md). Review the proposed vocabulary and [design sketches](decisions/0006-design.md).
 
-## Phase 0 exit work
+## Phase 1 work
 
-The [local setup](../README.md) passed in a clean checkout of 3ddae50 with Python 3.14.4, Django 5.2.20 and PostgreSQL 17.11. GitHub Actions passed the application, documentation and Pages workflows for 4b00996. Review production secret handling before deploying the live application.
+The [local setup](../README.md) passed in a clean checkout of 3ddae50 with Python 3.14.4, Django 5.2.20 and PostgreSQL 17.11. GitHub Actions passed the application, documentation and Pages workflows for 5758be2. Review production secret handling before deploying the live application.
 
-Review the [preview fields](data/preview-fields.md) alongside the proposed catalogue contract. Complete the schema review, validate tokens and wireframes, set performance budgets and record baselines. Document environment separation, backup, restore and rollback. Review every exit criterion before advancing.
+The [local editor](../README.md) supports one base price per plan. The [launch configuration](runbooks/vercel-neon.md) passed 18 local tests. Hosted CI and deployment remain pending. Verify the empty database-backed homepage before collecting the first records. The hosted editor stays disabled pending account security review.
+
+Validate tokens and wireframes before adopting a shared design. Confirm environment separation and recovery targets before hosted use. Review search and vocabulary proposals before catalogue expansion.
 
 ## Documentation index
 

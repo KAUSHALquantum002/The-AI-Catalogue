@@ -1,6 +1,8 @@
 # ADR-0005 — Catalogue contract
 
-Proposed · 2026-12-28 · Project owner approval pending
+Accepted · 2026-12-28 · Project owner approved ADR-0005 as the current schema baseline in this session.
+
+The [field dictionary](../data/catalogue-dictionary.md) interprets this contract for implementation. The initial vocabulary is a working set for review.
 
 ## Identity and relationships
 
@@ -18,4 +20,4 @@ Use exact decimals for amounts, with currency, unit, quantity, interval, commitm
 
 ## Trade-offs and validation
 
-A flat listing would simplify reads but lose plan scope and history. Validate the relational model against the [MVP tasks](../features/mvp.md) and draft a field-level dictionary before migrations. Test duplicate aliases, changed slugs, conflicting sources, expired claims and cross-plan eligibility. Revisit if the model cannot express a representative offer. Preserve IDs and historical revisions across migrations.
+A flat listing would simplify reads but lose plan scope and history. Validate the relational model against the [MVP tasks](../features/mvp.md). Test duplicate aliases, changed slugs, conflicting sources, expired claims and cross-plan eligibility. Revisit if the model cannot express a representative offer. Preserve IDs and historical revisions across migrations.

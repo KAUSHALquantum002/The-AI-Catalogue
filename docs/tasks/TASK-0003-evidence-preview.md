@@ -1,6 +1,6 @@
 # TASK-0003 — Source examples for the Pages preview
 
-Phase 0 · in-review · Codex · 2026-12-28
+Phase 0 · done · Codex · 2026-12-28
 
 ## Scope
 
@@ -22,4 +22,4 @@ The [preview fields](../data/preview-fields.md) define the three examples. Djang
 
 ## Handoff
 
-The owner can review the local preview before pushing to main. The new hosted workflow remains unverified. The existing staged deployment records were preserved. Full schema and taxonomy review remains open.
+The [Pages deployment](https://github.com/KAUSHALquantum002/The-AI-Catalogue/actions/runs/52356044864), [application checks](https://github.com/KAUSHALquantum002/The-AI-Catalogue/actions/runs/52356044712) and [documentation checks](https://github.com/KAUSHALquantum002/The-AI-Catalogue/actions/runs/52356044732) succeeded for 5758be2. A public GET of the [homepage](https://kaushalquantum002.github.io/The-AI-Catalogue/) showed all three names, both price units, the unverified extension price, three check dates and five source links. The [schema review](TASK-0007-schema-review.md) follows.

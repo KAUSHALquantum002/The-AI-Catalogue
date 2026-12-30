@@ -1,9 +1,11 @@
 .DS_Store
 .env
 .env.*
+env.txt
 !.env.example
 .venv/
 __pycache__/
 .mypy_cache/
 .ruff_cache/
 preview-output/
+.vercel/

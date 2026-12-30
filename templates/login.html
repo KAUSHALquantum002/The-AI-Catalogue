@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Editor sign in{% endblock %}
+{% block content %}
+<h1>Editor sign in</h1>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_div }}
+  <button>Sign in</button>
+</form>
+{% endblock %}

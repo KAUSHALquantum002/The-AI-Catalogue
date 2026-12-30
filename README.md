@@ -2,7 +2,7 @@
 
 The AI Catalogue is a personal project for comparing AI tools using source-backed facts about features, prices and limits. We plan to release the code as open source. The [project plan](docs/decisions/0007-open-source.md) records the non-commercial scope and pending license choice.
 
-Phase 0 provides a public Django page at `/` and a PostgreSQL integration test. See [project status](docs/PROJECT_STATUS.md) and the [development instructions](AGENTS.md).
+Phase 1 adds a local solo editor and a public price page for each published plan. See [project status](docs/PROJECT_STATUS.md) and the [development instructions](AGENTS.md).
 
 ## Local setup
 
@@ -31,15 +31,32 @@ export DJANGO_SECRET_KEY="$(python -c 'import secrets; print(secrets.token_urlsa
 initdb -D "$PGHOST/db" --auth-local=trust --auth-host=reject
 pg_ctl -D "$PGHOST/db" -l "$PGHOST/pg.log" -o "-h '' -k $PGHOST" -w start
 createdb catalogue
+python manage.py migrate --noinput
 sh scripts/check.sh
 python manage.py runserver 127.0.0.1:8137 --noreload
 ```
 
 Visit [the local page](http://127.0.0.1:8137/). Stop Django with Ctrl+C, then stop the database with `pg_ctl -D "$PGHOST/db" -m fast -w stop`. The temporary directory holds the cluster until the operating system clears it.
 
-The check script verifies Markdown links, package consistency, Ruff formatting and lint, strict mypy, Django configuration, five tests and Python bytecode compilation. Django creates and removes `test_catalogue` for the database test. Use the private cluster above for this workflow.
+The check script verifies Markdown links, package consistency, Ruff formatting and lint, strict mypy, Django configuration, tests and Python bytecode compilation. Django creates and removes `test_catalogue` for the database tests. Use the private cluster above for this workflow.
 
-## GitHub Pages preview
+## Try the solo editor
+
+After migrating a fresh local database, run this once in the same environment before starting the server. Enter a password when prompted.
+
+```sh
+python manage.py provision_owner owner
+```
+
+Sign in at [the local editor](http://127.0.0.1:8137/editor/login/). Create a plan with the official provider and product URLs. Save a draft with its price, unit, source URL, observation date and reason. Confirm the source and date, then publish the reviewed price. The editor links to the public price page and retains prior revisions.
+
+The temporary cluster is for testing. For persistent records, use a dedicated database and follow the [recovery guide](docs/runbooks/history-recovery.md). The editor currently supports a single base rate per plan.
+
+## Hosting
+
+The [Vercel and Neon runbook](docs/runbooks/vercel-neon.md) covers the read-only launch. The homepage reads published plans from PostgreSQL. The editor is available locally.
+
+## Local research preview
 
 With the virtual environment active, build the static homepage into a new directory. The preview uses [dated research examples](docs/data/preview.json) and needs no running database.
 
@@ -47,6 +64,6 @@ With the virtual environment active, build the static homepage into a new direct
 sh scripts/build-preview.sh preview-output
 ```
 
-The output contains only `index.html`. Review the [evidence rules](docs/data/preview-fields.md) before editing the examples. A push to main that changes the preview data, template, renderer or workflow triggers the Pages deployment.
+The output contains only `index.html`. Review the [evidence rules](docs/data/preview-fields.md) before editing the examples. The preview is separate from the database-backed homepage.
 
 Configuration comes from the shell. [.env.example](.env.example) lists supported variables. Keep secrets out of version control. The development server and socket configuration are for local use.

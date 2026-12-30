@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Review {{ plan.name }}{% endblock %}
+{% block content %}
+<a href="{% url 'editor' %}">All plans</a>
+<h1>{{ plan.product.name }} · {{ plan.name }}</h1>
+<h2>Current price</h2>
+{% if current %}
+  {% include "price-value.html" with price=current %}
+  <a href="{% url 'price' plan.id %}">View published price</a>
+{% else %}
+  <p>No published price yet.</p>
+{% endif %}
+{% if pending %}
+  <h2>{{ pending.get_state_display }} price</h2>
+  {% include "price-value.html" with price=pending %}
+  <p>Observed {{ pending.observed_on|date:"j M Y" }} · {{ pending.reason }}</p>
+  <form method="post" action="{% url 'decide' plan.id pending.id %}">
+    {% csrf_token %}
+    {% if pending.state == 'draft' %}
+      <label for="reason">Review reason</label>
+      <input name="reason" id="reason" maxlength="500" required>
+      <button name="action" value="approve">Confirm source and date</button>
+      <button name="action" value="reject">Reject draft</button>
+    {% else %}
+      <p>Owner review · {{ pending.decision_reason }}</p>
+      <button name="action" value="publish">Confirm and publish price</button>
+    {% endif %}
+  </form>
+{% endif %}
+<h2>{% if pending %}Replace draft{% else %}New price draft{% endif %}</h2>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_div }}
+  <button>Save draft</button>
+</form>
+<h2>Revision history</h2>
+{% for price in history %}
+  <h3>{{ price.get_state_display }} · {{ price.created_at|date:"j M Y H:i T" }}</h3>
+  {% include "price-value.html" %}
+  <p>Observed {{ price.observed_on|date:"j M Y" }} · {{ price.reason }} · {{ price.author.username }}</p>
+  {% if price.reviewed_at %}<p>Owner review · {{ price.reviewed_at|date:"j M Y H:i" }} · {{ price.decision_reason }}</p>{% endif %}
+  {% if price.published_at %}<p>Published {{ price.published_at|date:"j M Y H:i" }}</p>{% endif %}
+{% empty %}
+  <p>No revisions yet.</p>
+{% endfor %}
+{% endblock %}
