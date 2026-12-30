@@ -15,6 +15,8 @@ sh scripts/initialize-neon.sh
 
 Paste the unpooled URL at the hidden prompt. Check the endpoint and database against Neon, then type `migrate` to apply the plan. The helper stops if it finds existing tables. It uses a temporary key for the management process. Keep the Vercel key stable. A deployment build never runs migrations.
 
+Keep the default install command. Vercel uses the runtime dependencies and WSGI entrypoint in `pyproject.toml`. Keep the five runtime pins aligned with `requirements.lock` for local development. If the settings check cannot import Django, verify the build root and the dependency installation log. [Python runtime](https://vercel.com/docs/functions/runtimes/python)
+
 On macOS the bundled driver uses `/etc/ssl/cert.pem` explicitly. Linux uses system roots. Keep `verify-full` and channel binding enabled. A certificate failure during the table check occurs before migrations. [Neon TLS guidance](https://neon.com/docs/connect/connect-securely)
 
 5. Deploy the reviewed commit and verify HTTPS at the actual deployment URL. Expect HTTP 200 and “No plans have been published yet.” This confirms the database query ran. A database error returns HTTP 503 with a retry link. Check that /editor/login/ returns 404. Confirm the target and review the deployment logs without exposing secrets.

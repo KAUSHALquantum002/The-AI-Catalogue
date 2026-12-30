@@ -24,7 +24,13 @@ class HostingTests(SimpleTestCase):
                 sys.executable,
                 "-c",
                 """
-from catalogue.wsgi import application
+from importlib import import_module
+from pathlib import Path
+import tomllib
+
+manifest = tomllib.loads(Path("pyproject.toml").read_text())
+module, name = manifest["tool"]["vercel"]["entrypoint"].split(":")
+assert callable(getattr(import_module(module), name))
 from django.conf import settings
 from django.test import Client
 assert settings.SESSION_COOKIE_SECURE and settings.CSRF_COOKIE_SECURE

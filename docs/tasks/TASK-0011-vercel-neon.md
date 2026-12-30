@@ -1,6 +1,6 @@
 # TASK-0011 — Launch the empty catalogue
 
-Phase 1 · in-progress · Codex · 2026-12-30
+Phase 1 · blocked · Project owner · 2026-12-30
 
 Implement [ADR-0008](../decisions/0008-vercel-neon.md). Check the current local branch, hosted credentials and deployment entry point. The existing Pages workflow publishes a static research preview. The local Django app has a price editor and PostgreSQL migrations. Preserve the existing staged and unstaged work.
 
@@ -51,3 +51,19 @@ The owner supplied the [public domain](https://aicatneon.vercel.app/) and [Verce
 ## Deployment checks · 2026-12-30
 
 The owner confirmed main as the production branch, password rotation and both refreshed Neon variables. GitHub main matched local HEAD at 5758be2. The preflight check confirmed the local credential file was ignored and untracked. The local cluster required an authorized retry for shared memory. Migrations applied, the migration drift check found no changes, and all 18 tests and configured checks passed. The empty homepage returned HTTP 200 locally.
+
+## Production attempt
+
+Pushed 340b4c5 to main. GitHub reported success for [application](https://github.com/KAUSHALquantum002/The-AI-Catalogue/actions/runs/52709036697) and [documentation](https://github.com/KAUSHALquantum002/The-AI-Catalogue/actions/runs/52709036804). The [Vercel production deployment](https://vercel.com/kaushalquantum002s-projects/ai_cat_neon/BerXdPkCF9N8qhhM2NqwedxmU9sA) failed. The domain still returned HTTP 404 DEPLOYMENT_NOT_FOUND during the rollout. Vercel's deployment API required authentication. The public GitHub status provided no underlying error.
+
+The owner can share the first redacted error from Build Logs. Check the production variable names and Django preset against the [runbook](../runbooks/vercel-neon.md). Live Neon reads and the hosted editor restriction remain unverified.
+
+## Domain follow-up
+
+The owner confirmed the domain is configured and shows No Deployment. A fresh check returned HTTP 404. GitHub still lists the failed production deployment for 340b4c5 as the latest attempt. The Vercel events endpoint denied unauthenticated access. The owner can open the failed deployment in the Deployments tab and share the first error in Build Logs or Deploy Logs with credentials removed. [Vercel log access](https://vercel.com/docs/deployments/logs)
+
+## Python build retry · 2026-12-30
+
+The owner supplied the build error. Vercel reported DJANGO_SETTINGS_FAILED because its settings check could not import django.core.management. The builder runs this check after dependency installation. Moved the five runtime pins from requirements.txt to the project metadata in pyproject.toml and declared catalogue.wsgi:application explicitly. The hosting test now loads that entrypoint. The original install log is unavailable. [Vercel Python builder](https://github.com/vercel/vercel/blob/main/packages/python/src/index.ts)
+
+Extracted the manifest pins and verified them against requirements.lock. A fresh Python 3.14.4 environment passed pip check, Django checks and five hosting tests using synthetic settings. The authorized local PostgreSQL retry passed all 18 tests, migration drift, lint, formatting, type and documentation checks. The empty homepage returned HTTP 200. Production verification remains pending.
