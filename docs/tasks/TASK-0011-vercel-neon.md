@@ -67,3 +67,17 @@ The owner confirmed the domain is configured and shows No Deployment. A fresh ch
 The owner supplied the build error. Vercel reported DJANGO_SETTINGS_FAILED because its settings check could not import django.core.management. The builder runs this check after dependency installation. Moved the five runtime pins from requirements.txt to the project metadata in pyproject.toml and declared catalogue.wsgi:application explicitly. The hosting test now loads that entrypoint. The original install log is unavailable. [Vercel Python builder](https://github.com/vercel/vercel/blob/main/packages/python/src/index.ts)
 
 Extracted the manifest pins and verified them against requirements.lock. A fresh Python 3.14.4 environment passed pip check, Django checks and five hosting tests using synthetic settings. The authorized local PostgreSQL retry passed all 18 tests, migration drift, lint, formatting, type and documentation checks. The empty homepage returned HTTP 200. Production verification remains pending.
+
+Pushed 03d3166 to main. GitHub passed [application](https://github.com/KAUSHALquantum002/The-AI-Catalogue/actions/runs/52710176626) and [documentation](https://github.com/KAUSHALquantum002/The-AI-Catalogue/actions/runs/52710176648). The [production retry](https://vercel.com/kaushalquantum002s-projects/ai_cat_neon/7RFLwXgfWMzxSty6gKARaJ1XU9gh) failed. Both public routes returned HTTP 404 DEPLOYMENT_NOT_FOUND. The events API returned HTTP 403 because authentication was unavailable. The cause of this attempt is unknown. Request the redacted install output and first error from this deployment before changing the configuration again.
+
+## Production key · 2026-12-30
+
+The owner's 03d3166 traceback confirms Django loaded on Python 3.14.10. The settings import stopped at catalogue/settings.py line 9 because DJANGO_SECRET_KEY was absent. Local import reproduced the same KeyError. A temporary 64-character key and synthetic hosted settings passed the import, Django checks and all five hosting tests. No live database query ran.
+
+The owner must configure the production secret and redeploy 03d3166 using the [runbook](../runbooks/vercel-neon.md). No authenticated Vercel session is available here. The application still requires a strong key. Live homepage and editor checks remain pending.
+
+## Live database read · 2026-12-30
+
+GitHub reported a [successful Vercel deployment](https://vercel.com/kaushalquantum002s-projects/ai_cat_neon/CkwQQjfoVXBnogVdsP17aUd4x2vQ) for 03d3166. Two public HTTPS requests returned the Django HTTP 503 retry page. The editor login returned Django HTTP 404. The homepage caught a database exception while loading published prices. The cause remains unknown.
+
+Added a fixed reason label to the server log for failed catalogue reads. No raw driver text appears in the response or diagnostic. With hosted settings, simulated schema, authentication, TLS and unknown failures emitted the expected labels and returned HTTP 503. The authorized PostgreSQL retry passed all 18 tests, including redaction, and the configured checks. No migration drift was detected. The empty homepage returned HTTP 200 locally. Production verification requires the [runtime log](../runbooks/vercel-neon.md).

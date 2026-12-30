@@ -1,9 +1,36 @@
+import logging
 import sys
 from collections.abc import Mapping
 
 from django.core.exceptions import ImproperlyConfigured
+from django.db import DatabaseError
 from psycopg import ProgrammingError
 from psycopg.conninfo import conninfo_to_dict
+
+
+def log_catalogue_failure(error: DatabaseError) -> None:
+    # Connection failures can lack a SQLSTATE. Only log fixed labels, never
+    # the driver message, which may contain connection details.
+    cause = error.__cause__ or error
+    state = getattr(cause, "sqlstate", None)
+    message = str(cause).lower()
+    if state in ("42P01", "42703"):
+        reason = "schema"
+    elif state == "42501":
+        reason = "permissions"
+    elif state == "3D000":
+        reason = "database_name"
+    elif state in ("28P01", "28000") or "password authentication failed" in message:
+        reason = "authentication"
+    elif "channel binding" in message:
+        reason = "channel_binding"
+    elif "certificate" in message or "ssl error" in message:
+        reason = "tls"
+    elif "timeout" in message or "timed out" in message:
+        reason = "timeout"
+    else:
+        reason = "unknown"
+    logging.getLogger(__name__).error("catalogue_read_failed reason=%s", reason)
 
 
 def trusted_roots() -> str:

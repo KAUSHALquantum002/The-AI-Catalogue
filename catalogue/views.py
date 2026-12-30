@@ -14,6 +14,7 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_GET, require_http_methods, require_POST
 
 from . import editorial
+from .hosting import log_catalogue_failure
 from .models import Organization, Plan, PriceRevision, Product
 
 if TYPE_CHECKING:
@@ -92,7 +93,8 @@ def home(request: HttpRequest) -> HttpResponse:
             .select_related("plan__product")
             .order_by("plan__product__name", "plan__name", "id")[:30]
         )
-    except DatabaseError:
+    except DatabaseError as error:
+        log_catalogue_failure(error)
         return render(request, "home.html", {"unavailable": True}, status=503)
     return render(request, "home.html", {"prices": prices})
 

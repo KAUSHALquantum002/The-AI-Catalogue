@@ -23,4 +23,17 @@ On macOS the bundled driver uses `/etc/ssl/cert.pem` explicitly. Linux uses syst
 
 ## Recovery
 
+For HTTP 503, reload the [homepage](https://aicatneon.vercel.app/) and open the [project runtime logs](https://vercel.com/kaushalquantum002s-projects/ai_cat_neon/logs). Filter for the latest production request to / and search for `catalogue_read_failed`. The application records only a fixed reason label. [Runtime logs](https://vercel.com/docs/logs/runtime)
+
+- For `authentication`, check the production Neon integration and refresh the pooled credentials. For `database_name`, `schema` or `permissions`, verify the branch, database and role against the migration target before any writes.
+- For `tls` or `channel_binding`, check the runtime trust bundle and Neon connection settings. Preserve certificate verification and channel binding. For `timeout` or `unknown`, check the Neon compute status and request timing.
+
+If the build reports `KeyError: 'DJANGO_SECRET_KEY'`, check the exact name and Production scope in [project environment variables](https://vercel.com/kaushalquantum002s-projects/ai_cat_neon/settings/environment-variables). If the key is missing, generate it on macOS and copy it directly to the clipboard.
+
+```sh
+python3 -c 'import secrets; print(secrets.token_urlsafe(48), end="")' | pbcopy
+```
+
+Paste the value into Vercel as a Secret for Production only. Save it, clear the clipboard and redeploy the same commit from Deployments. A saved variable applies to new deployments. Verify the homepage and editor route in step 5. [Secret variables](https://vercel.com/docs/environment-variables/sensitive-environment-variables) · [Deployment scope](https://vercel.com/docs/environment-variables)
+
 For a failed deployment, restore the previous compatible Vercel build or pause the first launch. Preserve the database. For recovery of editorial records follow the [recovery runbook](history-recovery.md). Before population, confirm retention, recovery and the owner access plan. Retire the old Pages site through GitHub settings after verifying the replacement.

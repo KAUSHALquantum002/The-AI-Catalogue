@@ -1,7 +1,7 @@
 import os
 from unittest.mock import patch
 
-from django.db import DatabaseError, connection
+from django.db import OperationalError, connection
 from django.test import TestCase
 from django.urls import reverse
 
@@ -14,10 +14,17 @@ class HomeTests(TestCase):
         self.assertEqual(response.headers["X-Frame-Options"], "DENY")
 
     def test_database_failure_is_distinct_from_empty_catalogue(self) -> None:
-        with patch(
-            "catalogue.views.PriceRevision.objects.filter", side_effect=DatabaseError
+        failure = OperationalError("certificate verify failed: private-example")
+        with (
+            patch("catalogue.views.PriceRevision.objects.filter", side_effect=failure),
+            self.assertLogs("catalogue.hosting", level="ERROR") as logs,
         ):
             response = self.client.get("/")
+        self.assertIn(
+            "ERROR:catalogue.hosting:catalogue_read_failed reason=tls", logs.output
+        )
+        self.assertNotIn("private-example", str(logs.output))
+        self.assertNotContains(response, "private-example", status_code=503)
         self.assertContains(response, "Try again", status_code=503)
         self.assertNotContains(response, "No plans", status_code=503)
 
