@@ -140,8 +140,10 @@ class EditorialTests(TestCase):
         self.assertContains(public, "USD 8.123 per minute")
         self.assertContains(public, self.public)
         self.assertNotContains(public, "7.456")
-        self.assertNotContains(public, "Research sample")
-        self.assertNotContains(public, "ChatGPT")
+        self.assertContains(public, "Research sample")
+        self.assertContains(public, "ChatGPT")
+        self.assertNotContains(public, "USD 19 per granted seat")
+        self.assertContains(public, "Published plan ↗", count=1)
 
     def test_permissions_and_csrf(self) -> None:
         self.assertEqual(Client().get(self.edit).status_code, 403)

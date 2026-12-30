@@ -2,7 +2,7 @@
 
 Phase 1 · in-review · Project owner · 2026-12-30
 
-The supplied 2026 guide is a list of research leads. Following the catalogue population work, I selected ten products to reach the Phase 1 target of 30 preview entries. The [research file](../data/preview.json) stores the checked sources and dates. The preview uses existing display groups and keeps the research entries local. No hosted changes or new publications.
+The supplied 2026 guide is a list of research leads. Following the catalogue population work, I selected ten products to reach the Phase 1 target of 30 preview entries. The [research file](../../templates/assets/research.json) stores the checked sources and dates. The preview uses existing display groups and keeps the research entries local. No hosted changes or new publications.
 
 ## Source checks
 

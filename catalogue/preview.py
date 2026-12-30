@@ -1,4 +1,5 @@
 import json
+import os
 import re
 from base64 import b64encode
 from datetime import date
@@ -54,6 +55,25 @@ PRODUCT_SITES = SOURCES | {
     "www.langchain.com",
     "crewai.com",
 }
+LOGO_DOMAINS = {
+    "jan.ai",
+    "synthesia.io",
+    "opus.pro",
+    "firecrawl.dev",
+    "tavily.com",
+    "openrouter.ai",
+    "n8n.io",
+    "crewai.com",
+    "meshy.ai",
+    "tripo3d.ai",
+    "sloyd.ai",
+    "suno.com",
+    "elevenlabs.io",
+    "harvey.ai",
+    "spellbook.com",
+    "abridge.com",
+    "ambiencehealthcare.com",
+}
 KINDS = {
     "application": "Tool",
     "plan": "Tool",
@@ -107,11 +127,10 @@ def validate_example(example: dict[str, Any]) -> None:
         raise ValueError("Expected a three-letter currency code")
 
 
-def asset(name: str, *, research: bool = False) -> str:
+def asset(name: str) -> str:
     if not re.fullmatch(r"[a-z]+\.(png|jpg)", name):
         raise ValueError("Invalid preview asset")
-    folder = "docs/design/assets" if research else "templates/assets"
-    path = settings.BASE_DIR / folder / name
+    path = settings.BASE_DIR / "templates/assets" / name
     mime = "image/png" if name.endswith(".png") else "image/jpeg"
     return f"data:{mime};base64,{b64encode(path.read_bytes()).decode('ascii')}"
 
@@ -143,47 +162,42 @@ def published_entry(price: PriceRevision) -> dict[str, Any]:
 
 
 def public_context(prices: list[PriceRevision]) -> dict[str, Any]:
-    # Match both the slug and official URL before displaying a provider mark.
-    identities = {
-        ("github-copilot", "https://github.com/features/copilot"): (
-            "Tool",
-            "github.png",
-        ),
-        (
-            "gpt-live-transcribe",
-            "https://developers.openai.com/api/docs/models/gpt-live-transcribe",
-        ): ("Model", "openai.png"),
-    }
-    entries = []
-    for price in prices:
-        entry = published_entry(price)
-        product = price.plan.product
-        identity = identities.get((product.slug, product.official_url))
-        if identity:
-            entry["type"], icon = identity
-            entry["logo"] = asset(icon)
-        else:
-            entry["type"] = ""
-        entries.append(entry)
-    return {"examples": entries, "artwork": asset("stack.jpg"), "public": True}
+    return preview_context(prices, public=True)
 
 
-def preview_context(prices: list[PriceRevision] | None = None) -> dict[str, Any]:
-    path = settings.BASE_DIR / "docs/data/preview.json"
+def remote_logo(official: str, key: str) -> str | None:
+    url = urlsplit(official)
+    domain = url.netloc.removeprefix("www.")
+    if url.path == "/" and domain in LOGO_DOMAINS:
+        return f"https://img.logo.dev/{domain}?token={key}&size=128&fallback=404"
+    return None
+
+
+def preview_context(
+    prices: list[PriceRevision] | None = None, *, public: bool = False
+) -> dict[str, Any]:
+    key = os.environ.get("LOGO_DEV_PUBLISHABLE_KEY", "")
+    if settings.HOSTED and (not public or os.environ.get("VERCEL_ENV") != "production"):
+        key = ""
+    if key and not re.fullmatch(r"pk_[A-Za-z0-9_-]+", key):
+        if not public:
+            raise ValueError("Expected a Logo.dev publishable key starting with pk_.")
+        key = ""
+    path = settings.BASE_DIR / "templates/assets/research.json"
     examples = json.loads(path.read_text(encoding="utf-8"))
     if not isinstance(examples, list) or not examples:
         raise ValueError("Expected a non-empty list of source examples")
     published = {
         (price.plan.product.slug, price.plan.name): price for price in prices or []
     }
+    entries = []
     for example in examples:
         validate_example(example)
         example["observed"] = date.fromisoformat(example["checked"])
         example["type"] = KINDS[example["kind"]]
         if icon := example.get("icon"):
-            example["logo"] = asset(
-                f"{icon}.png", research=icon not in {"github", "openai"}
-            )
+            example["logo"] = asset(f"{icon}.png")
+        snapshot = example.get("published_url")
         if prices is not None:
             example.pop("published_url", None)
         elif "published_url" in example:
@@ -194,18 +208,29 @@ def preview_context(prices: list[PriceRevision] | None = None) -> dict[str, Any]
                 raise ValueError("Invalid published link")
             example["published"] = True
             example["reviewed"] = example["observed"]
-        price = published.pop((example.get("slug"), example["plan"]), None)
+        identity = (example.get("slug"), example["plan"])
+        price = published.get(identity)
+        if price and price.plan.product.official_url != example["official"]:
+            continue
+        if public and snapshot and not price:
+            continue
         if price:
+            published.pop(identity)
             example.update(published_entry(price))
         elif example.get("price") or example.get("free_tier"):
             example["stale"] = (
                 timezone.localdate() - example["observed"]
                 >= editorial.PRICE_REVIEW_WINDOW
             )
+        if key and not example.get("logo") and not price and example.get("official"):
+            example["remote_logo"] = remote_logo(example["official"], key)
+        entries.append(example)
     for price in published.values():
-        examples.append(published_entry(price))
+        entries.append({**published_entry(price), "type": ""})
     return {
-        "examples": examples,
+        "examples": entries,
+        "public": public,
+        "logos_enabled": bool(key),
         "artwork": asset("stack.jpg"),
         "connected": prices is not None,
     }

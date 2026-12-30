@@ -8,7 +8,7 @@ The owner requested lime for plugins, orange for chatbots and clear category seg
 
 The [shared styles](../../templates/preview.css) apply a colored dot and text to each category filter and a pale background to the matching card and detail label. Filled filters use white text and a check mark for selection. All uses the existing blue selection. The pattern keeps the prices, provider marks and evidence status easy to read. Full-card colors would compete with those fields. The compact search hint fits at 320px.
 
-The [preview records](../data/preview.json) assign Chatbot to ChatGPT, Claude and Jan, and Creative to Midjourney, Synthesia and OpusClip. The other categories use existing types. A chat capability does not change a plugin into a chatbot. These are presentation groups for the current collection, with no taxonomy migration. Public filters only show categories with matching published plans.
+The [preview records](../../templates/assets/research.json) assign Chatbot to ChatGPT, Claude and Jan, and Creative to Midjourney, Synthesia and OpusClip. The other categories use existing types. A chat capability does not change a plugin into a chatbot. These are presentation groups for the current collection, with no taxonomy migration. Public filters only show categories with matching published plans.
 
 | Category | Accent | Label background | Text |
 |---|---|---|---|

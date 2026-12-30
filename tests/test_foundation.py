@@ -10,8 +10,11 @@ class HomeTests(TestCase):
     def test_public_home(self) -> None:
         response = self.client.get(reverse("home"))
         self.assertContains(response, "<h1>Find your next AI tool</h1>", html=True)
-        self.assertNotContains(response, "Research sample")
-        self.assertContains(response, "No plans have been published yet.")
+        self.assertContains(response, "<article ", count=28)
+        self.assertContains(response, "Research sample")
+        self.assertNotContains(response, "Published plan ↗")
+        self.assertNotContains(response, "GPT-Live-Transcribe")
+        self.assertNotContains(response, "USD 19 per granted seat")
         self.assertEqual(response.headers["X-Frame-Options"], "DENY")
 
     def test_database_failure_is_distinct_from_empty_catalogue(self) -> None:

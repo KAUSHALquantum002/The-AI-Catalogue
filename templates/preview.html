@@ -53,14 +53,14 @@
         <div class="summary">
           <strong id="count" role="status">{{ examples|length }} results</strong>
           <button id="reset" hidden>Clear filters</button>
-          <span>{% if public %}Published plans{% elif connected %}Local database + research samples{% else %}Design preview · 30 Dec 2026{% endif %}</span>
+          <span>{% if public %}Published plans and research samples{% elif connected %}Local database + research samples{% else %}Design preview · 30 Dec 2026{% endif %}</span>
         </div>
         <div id="results">
           {% for item in examples %}
           {% with category=item.category|default:item.type %}
           <article data-kind="{{ item.type }}" data-category="{{ category }}" data-name="{{ item.name }}" data-date="{{ item.observed|date:'Y-m-d' }}" data-search="{{ item.name }} {{ item.plan }} {{ item.provider }} {{ item.type }} {{ category }} {{ item.detail }} {{ item.capabilities|join:' ' }} {{ item.platforms|join:' ' }}">
             <div class="identity">
-              {% if item.logo %}<img src="{{ item.logo }}" alt="" width="44" height="44">{% endif %}
+              {% include "preview-logo.html" %}
               <div><h2>{{ item.name }}</h2>{% include "preview-category.html" %}</div>
               <a class="external" href="{{ item.official }}" aria-label="Official site for {{ item.name }}" title="Official site">↗</a>
             </div>
@@ -76,7 +76,7 @@
             <dialog id="record-{{ forloop.counter }}" aria-labelledby="name-{{ forloop.counter }}">
               <button class="close" aria-label="Close details">×</button>
               <div class="identity">
-                {% if item.logo %}<img src="{{ item.logo }}" alt="" width="44" height="44">{% endif %}
+                {% include "preview-logo.html" %}
                 <div><h2 id="name-{{ forloop.counter }}">{{ item.name }}</h2>{% include "preview-category.html" %}</div>
               </div>
               {% if item.detail %}<p>{{ item.detail }}</p>{% endif %}
@@ -110,7 +110,8 @@
     <button class="close" aria-label="Close guide">×</button>
     <h2 id="guide-title">How we verify</h2>
     <p>Each entry links to a provider page or marketplace listing. Open Details to see the source, the date we checked it and the billing unit.</p>
-    <p><strong>Published</strong> prices have an owner review. Prices are due for rechecking every 30 days.{% if not public %} <strong>Research samples</strong> are examples awaiting review.{% endif %}</p>
+    <p><strong>Published</strong> prices have an owner review. Prices are due for rechecking every 30 days. <strong>Research samples</strong> show what the provider listed on the source date.</p>
+    {% if public and logos_enabled %}<p>Some logos load from <a href="https://www.logo.dev/">Logo.dev</a>. Your browser shares its IP address with the service when it requests an image.</p>{% endif %}
     <p>We leave unknown prices and regions unverified. A subscription fee can exclude taxes and extra usage.</p>
   </dialog>
   <script>{% include "preview.js" %}</script>

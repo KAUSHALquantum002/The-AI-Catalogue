@@ -2,7 +2,7 @@
 
 Phase 1 · done · Project owner · 2026-12-30
 
-Recheck the [research examples](../data/preview.json) and prepare two prices for [solo owner review](../decisions/0003-editor-access.md). The existing local editor accepts one base rate per plan. Verify the exact amounts, source links, dates and units in the draft view and confirm that anonymous visitors cannot see either draft. Use isolated PostgreSQL for the rehearsal. Production writes require separate approval.
+Recheck the [research examples](../../templates/assets/research.json) and prepare two prices for [solo owner review](../decisions/0003-editor-access.md). The existing local editor accepts one base rate per plan. Verify the exact amounts, source links, dates and units in the draft view and confirm that anonymous visitors cannot see either draft. Use isolated PostgreSQL for the rehearsal. Production writes require separate approval.
 
 ## Editor fields
 

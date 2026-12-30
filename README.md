@@ -54,7 +54,7 @@ The temporary cluster is for testing. For persistent records, use a dedicated da
 
 ## Hosting
 
-The [Vercel and Neon runbook](docs/runbooks/vercel-neon.md) covers the read-only launch. The homepage reads published plans from PostgreSQL. The editor is available locally.
+The [Vercel and Neon runbook](docs/runbooks/vercel-neon.md) covers the read-only launch. The homepage combines published plans from PostgreSQL with [owner-approved research](templates/assets/research.json). Changes to the bundled research require review before pushing to main. The editor is available locally.
 
 ## Catalogue design preview
 
@@ -66,7 +66,7 @@ sh scripts/preview-local.sh
 
 Open [the local preview](http://127.0.0.1:8137/preview/). Save changes to the templates, styles, scripts or research data and refresh the browser. Django reloads Python changes automatically. Keep the terminal open and press Ctrl+C to stop Django and the temporary PostgreSQL cluster. Each session starts with an empty local database, so the preview displays the research samples. The production connection is excluded.
 
-With the virtual environment active, build the static homepage into a new directory. The preview uses [dated research examples](docs/data/preview.json) and needs no running database.
+With the virtual environment active, build the static homepage into a new directory. The preview uses [dated research examples](templates/assets/research.json) and needs no running database.
 
 ```sh
 sh scripts/build-preview.sh preview-output
@@ -75,5 +75,19 @@ sh scripts/build-preview.sh preview-output
 Open the generated `index.html` in a browser. The single file includes the images, search, filters and details. It uses two published price snapshots and 28 research samples. Review the [evidence rules](docs/data/preview-fields.md) before editing the examples.
 
 With the local database and Django server running, visit [the connected preview](http://127.0.0.1:8137/preview/). It reads the same published revisions as the homepage and uses the current price for a matching product slug and plan. Unmatched research entries stay labeled as samples. See the [design review](docs/tasks/TASK-0013-catalogue-ui.md).
+
+### Optional local logo trial
+
+With the virtual environment active, paste your Logo.dev **publishable** key beginning with `pk_` at the prompt. This creates a separate preview in a new temporary directory.
+
+```sh
+read -r logo_key
+trial_dir="$(mktemp -d)"
+LOGO_DEV_PUBLISHABLE_KEY="$logo_key" sh scripts/build-preview.sh "$trial_dir/preview"
+unset logo_key
+open "$trial_dir/preview/index.html"
+```
+
+The generated file contains the public key. Opening it requests logos from Logo.dev as the [17 candidate cards](docs/tasks/TASK-0018-logo-review.md) enter view. The provider receives the browser's IP address. Missing images fall back to the product name. For the connected preview, use `LOGO_DEV_PUBLISHABLE_KEY="$logo_key" sh scripts/preview-local.sh` after reading the key. Omit the variable for the offline default. Never use a secret key.
 
 Configuration comes from the shell. [.env.example](.env.example) lists supported variables. Keep secrets out of version control. The development server and socket configuration are for local use.

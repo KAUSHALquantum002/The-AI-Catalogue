@@ -6,7 +6,7 @@ The owner requested the [design rollout](../decisions/0006-design.md) and more e
 
 ## Scope and evidence
 
-The owner approved deploying the design and continuing data collection. The attached list supplied candidates. Rechecked the following first-party pages and added the records to the [local evidence file](../data/preview.json). The 18 research entries await owner review. The preview distinguishes a named free tier from a verified numeric zero and preserves annual billing terms. No production writes or migrations were needed.
+The owner approved deploying the design and continuing data collection. The attached list supplied candidates. Rechecked the following first-party pages and added the records to the [local evidence file](../../templates/assets/research.json). The 18 research entries await owner review. The preview distinguishes a named free tier from a verified numeric zero and preserves annual billing terms. No production writes or migrations were needed.
 
 - Assistants and media. [Jan](https://www.jan.ai/) · [Synthesia](https://www.synthesia.io/pricing) · [OpusClip](https://www.opus.pro/pricing)
 - APIs and automation. [Firecrawl](https://www.firecrawl.dev/pricing) · [Tavily](https://www.tavily.com/pricing) · [OpenRouter](https://openrouter.ai/pricing) · [n8n](https://n8n.io/pricing/)

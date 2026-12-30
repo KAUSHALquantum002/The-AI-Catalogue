@@ -1,6 +1,6 @@
 # Evidence examples for the static preview
 
-The [example file](preview.json) supports the [Phase 1 design preview](../tasks/TASK-0013-catalogue-ui.md). Each row describes one provider offer, extension or model at the time of a source check. The [catalogue contract](../decisions/0005-catalogue-contract.md) covers editorial records and stable identifiers.
+The [example file](../../templates/assets/research.json) supports the [Phase 1 design preview](../tasks/TASK-0013-catalogue-ui.md). Each row describes one provider offer, extension or model at the time of a source check. The [catalogue contract](../decisions/0005-catalogue-contract.md) covers editorial records and stable identifiers.
 
 | Field | Meaning and validation |
 |---|---|

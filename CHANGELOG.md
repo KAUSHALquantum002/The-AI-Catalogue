@@ -1,5 +1,13 @@
 # The AI Catalogue
 
+## 2026-12-30 · Public research cards
+
+The catalogue combines 28 dated research entries with two live price pages. The [release](docs/tasks/TASK-0020-research-release.md) preserves the publication labels and enables Logo.dev when a production publishable key is configured.
+
+## 2026-12-30 · Local logo trial
+
+The 30-entry research preview supports an [optional Logo.dev trial](README.md#optional-local-logo-trial) for 17 domains. The default preview runs offline. The public homepage continues to show the two published plans. [Verification](docs/tasks/TASK-0019-logo-trial.md)
+
 ## 2026-12-30 · Phase 1 read-only launch
 
 The [public homepage](https://aicatneon.vercel.app/) now reads published plan prices from Neon PostgreSQL on Vercel. The owner confirmed the empty catalogue message after the Linux TLS fix. The editor remains local. [Launch record](docs/tasks/TASK-0011-vercel-neon.md)

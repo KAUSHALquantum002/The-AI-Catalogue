@@ -4,7 +4,7 @@ Phase 0 · done · Codex · 2026-12-28
 
 ## Scope
 
-Translate the [proposed contract](../decisions/0005-catalogue-contract.md) into a field dictionary and controlled vocabulary. Check that the three [preview examples](../data/preview.json) can be represented without losing billing units, source attribution or unknown values. Review the [MVP tasks](../features/mvp.md) for gaps. Owner approval precedes migrations.
+Translate the [proposed contract](../decisions/0005-catalogue-contract.md) into a field dictionary and controlled vocabulary. Check that the three [preview examples](../../templates/assets/research.json) can be represented without losing billing units, source attribution or unknown values. Review the [MVP tasks](../features/mvp.md) for gaps. Owner approval precedes migrations.
 
 ## Findings
 

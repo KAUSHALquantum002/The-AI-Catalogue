@@ -23,6 +23,9 @@ Updated 2026-12-30 · Phase 1 — Catalogue and editorial foundation · [Phase 0
 | [TASK-0015](tasks/TASK-0015-category-colors.md) | in-review | Project owner | Review the local category palette before deployment. |
 | [TASK-0016](tasks/TASK-0016-landscape-review.md) | in-review | Project owner | Review ten additions from the landscape guide in the local preview. |
 | [TASK-0017](tasks/TASK-0017-space-age-preview.md) | done | Codex | Restored the [previous design](design/TASK-0017-restored-home-1440.png) with all 30 preview entries after owner review. |
+| [TASK-0018](tasks/TASK-0018-logo-review.md) | done | Project owner | Approved the [local logo trial](decisions/0010-logo-delivery.md) for 17 candidate domains. |
+| [TASK-0019](tasks/TASK-0019-logo-trial.md) | done | Project owner | Approved the local trial and production rollout. |
+| [TASK-0020](tasks/TASK-0020-research-release.md) | in-progress | Codex | Publish and verify the 28 approved research cards with the two live plans. |
 
 ## Project direction and decisions
 
@@ -40,7 +43,7 @@ The [local setup](../README.md) passed in a clean checkout of 3ddae50 with Pytho
 
 The [local editor](../README.md) supports one base price per plan. The [launch configuration](runbooks/vercel-neon.md) passed 19 local tests. The [public homepage](https://aicatneon.vercel.app/) now lists GPT-Live-Transcribe and GitHub Copilot Business. Both prices and their source links were verified after publication. See the [changelog](../CHANGELOG.md).
 
-The [research preview](data/preview.json) has 30 entries. The 28 candidates require owner review before publication. Confirm hosted recovery targets and review search and vocabulary proposals before further expansion.
+The [approved research set](../templates/assets/research.json) has 30 entries including two live plans. Confirm hosted recovery targets and review search and vocabulary proposals before further expansion.
 
 ## Documentation index
 

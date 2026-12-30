@@ -1,3 +1,31 @@
+const trialCards = document.querySelectorAll('article:has(img[data-logo])');
+if (trialCards.length && 'IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    for (const {target: card, isIntersecting} of entries) {
+      if (!isIntersecting) continue;
+      observer.unobserve(card);
+      const [image, detail] = card.querySelectorAll('img[data-logo]');
+      const fallback = () => {
+        image.remove();
+        detail.remove();
+      };
+      const timeout = setTimeout(fallback, 10000);
+      image.onload = () => {
+        clearTimeout(timeout);
+        image.hidden = false;
+        detail.src = image.src;
+        detail.hidden = false;
+      };
+      image.onerror = () => {
+        clearTimeout(timeout);
+        fallback();
+      };
+      image.src = image.dataset.logo;
+    }
+  });
+  for (const card of trialCards) observer.observe(card);
+}
+
 for (const button of document.querySelectorAll('[data-open]')) {
   const dialog = document.getElementById(button.dataset.open);
   button.onclick = () => dialog.showModal();
